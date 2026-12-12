@@ -1,121 +1,130 @@
 {
-  "schemaVersion": 3,
-  "project": {
-    "slug": "social-insurance-pm",
-    "displayName": "تأمین اجتماعی",
-    "subtitle": "زبان طراحی خدمات بیمه‌شده و میز کار کارشناس"
-  },
-  "runId": "social-insurance-pm-v6",
-  "designSystem": "nasr",
-  "planHash": "4a00e81280baf30cde6098f7c360e9ba7dd6cec21a1a48e289e2261b0f43948e",
-  "integration": {
-    "installPath": "src/design-system",
-    "entryPoint": "@/design-system",
-    "globalStyles": "@/design-system/styles/index.css",
-    "themeOverridesFile": "styles/theme-overrides.css",
-    "cssImportOrder": [
-      "@/design-system/styles/index.css",
-      "@/design-system/styles/theme-overrides.css"
-    ],
-    "aliases": {
-      "@/*": "./src/*"
-    },
-    "dependencies": {
-      "react": "19.3.1",
-      "react-dom": "19.3.1",
-      "jalaali-js": "2.0.1"
-    }
-  },
-  "showcases": [
-    {
-      "id": "insurance-history",
-      "exportName": "RecordTable",
-      "importPath": "@/design-system/patterns",
-      "states": [
-        "default",
-        "loading",
-        "empty",
-        "error"
-      ]
-    },
-    {
-      "id": "discrepancy-intake",
-      "exportName": "PrefillReviewForm",
-      "importPath": "@/design-system/patterns",
-      "states": [
-        "default",
-        "loading",
-        "error"
-      ]
-    },
-    {
-      "id": "document-completion",
-      "exportName": "AttachmentChecklist",
-      "importPath": "@/design-system/patterns",
-      "states": [
-        "default",
-        "loading",
-        "empty",
-        "error"
-      ]
-    },
-    {
-      "id": "request-timeline",
-      "exportName": "StatusTimeline",
-      "importPath": "@/design-system/patterns",
-      "states": [
-        "default",
-        "loading",
-        "empty",
-        "error"
-      ]
-    },
-    {
-      "id": "review-work-queue",
-      "exportName": "SearchableQueue",
-      "importPath": "@/design-system/patterns",
-      "states": [
-        "default",
-        "loading",
-        "empty",
-        "error"
-      ]
-    },
-    {
-      "id": "case-review",
-      "exportName": "RecordDetails",
-      "importPath": "@/design-system/patterns",
-      "states": [
-        "default",
-        "loading",
-        "empty",
-        "error"
-      ]
-    },
-    {
-      "id": "review-outcome",
-      "exportName": "DualNoteComposer",
-      "importPath": "@/design-system/patterns",
-      "states": [
-        "default",
-        "loading",
-        "error"
-      ]
-    }
-  ],
-  "foundation": {
-    "primary": "--ds-color-background-primary",
-    "accent": "--ds-color-primary-600",
-    "surface": "--ds-color-background-main",
-    "border": "--ds-color-outline-2",
-    "neutral": "--ds-color-background-surface-2",
-    "info": "--ds-color-primary-100",
-    "success": "--ds-color-success-100",
-    "warning": "--ds-color-warning-100",
-    "danger": "--ds-color-error-100",
-    "heading": "--ds-type-desktop-header-medium",
-    "body": "--ds-type-desktop-body-medium",
-    "caption": "--ds-type-desktop-label-small",
-    "spacing": "--ds-spacing-6"
-  }
+    "schemaVersion":  4,
+    "project":  {
+                    "slug":  "social-insurance-pm",
+                    "displayName":  "تأمین اجتماعی",
+                    "subtitle":  "زبان طراحی خدمات بیمه‌شده و میز کار کارشناس"
+                },
+    "runId":  "social-insurance-pm-v11",
+    "designSystem":  "nasr",
+    "planHash":  "9bd616617ff2301a0dfc256fbcd5109ecba76c3319b3f7c7fc1f87ec7e2ab0c9",
+    "integration":  {
+                        "installPath":  "src/design-system",
+                        "entryPoint":  "@/design-system",
+                        "globalStyles":  "@/design-system/styles/index.css",
+                        "themeOverridesFile":  "styles/theme-overrides.css",
+                        "cssImportOrder":  [
+                                               "@/design-system/styles/index.css"
+                                           ],
+                        "aliases":  {
+                                        "@/*":  "./src/*"
+                                    },
+                        "dependencies":  {
+                                             "react":  "19.3.1",
+                                             "react-dom":  "19.3.1",
+                                             "jalaali-js":  "2.0.1"
+                                         },
+                        "customOverridesFile":  "styles/custom-overrides.css",
+                        "tokenExportFile":  "tokens.dtcg.json"
+                    },
+    "showcases":  [
+                      {
+                          "id":  "app-shell",
+                          "exportName":  "AppShell",
+                          "importPath":  "@/design-system",
+                          "states":  [
+                                         "default"
+                                     ]
+                      },
+                      {
+                          "id":  "insurance-history",
+                          "exportName":  "RecordTable",
+                          "importPath":  "@/design-system/patterns",
+                          "states":  [
+                                         "default",
+                                         "loading",
+                                         "empty",
+                                         "error"
+                                     ]
+                      },
+                      {
+                          "id":  "discrepancy-intake",
+                          "exportName":  "PrefillReviewForm",
+                          "importPath":  "@/design-system/patterns",
+                          "states":  [
+                                         "default",
+                                         "loading",
+                                         "error"
+                                     ]
+                      },
+                      {
+                          "id":  "document-completion",
+                          "exportName":  "AttachmentChecklist",
+                          "importPath":  "@/design-system/patterns",
+                          "states":  [
+                                         "default",
+                                         "loading",
+                                         "empty",
+                                         "error"
+                                     ]
+                      },
+                      {
+                          "id":  "request-timeline",
+                          "exportName":  "StatusTimeline",
+                          "importPath":  "@/design-system/patterns",
+                          "states":  [
+                                         "default",
+                                         "loading",
+                                         "empty",
+                                         "error"
+                                     ]
+                      },
+                      {
+                          "id":  "review-work-queue",
+                          "exportName":  "SearchableQueue",
+                          "importPath":  "@/design-system/patterns",
+                          "states":  [
+                                         "default",
+                                         "loading",
+                                         "empty",
+                                         "error"
+                                     ]
+                      },
+                      {
+                          "id":  "case-review",
+                          "exportName":  "RecordDetails",
+                          "importPath":  "@/design-system/patterns",
+                          "states":  [
+                                         "default",
+                                         "loading",
+                                         "empty",
+                                         "error"
+                                     ]
+                      },
+                      {
+                          "id":  "review-outcome",
+                          "exportName":  "DualNoteComposer",
+                          "importPath":  "@/design-system/patterns",
+                          "states":  [
+                                         "default",
+                                         "loading",
+                                         "error"
+                                     ]
+                      }
+                  ],
+    "foundation":  {
+                       "primary":  "--ds-color-background-primary",
+                       "accent":  "--ds-color-primary-600",
+                       "surface":  "--ds-color-background-main",
+                       "border":  "--ds-color-outline-2",
+                       "neutral":  "--ds-color-background-surface-2",
+                       "info":  "--ds-color-primary-100",
+                       "success":  "--ds-color-success-100",
+                       "warning":  "--ds-color-warning-100",
+                       "danger":  "--ds-color-error-100",
+                       "heading":  "--ds-type-desktop-header-medium",
+                       "body":  "--ds-type-desktop-body-medium",
+                       "caption":  "--ds-type-desktop-label-small",
+                       "spacing":  "--ds-spacing-6"
+                   }
 }

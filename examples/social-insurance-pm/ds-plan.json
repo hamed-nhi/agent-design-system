@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "project": {
     "slug": "social-insurance-pm",
     "displayName": "تأمین اجتماعی",
@@ -8,10 +8,26 @@
   "designSystem": "nasr",
   "strategy": "theme-and-extend",
   "designPrinciples": [
-    {"decision":"در هر وضعیت، اقدام بعدی باید برای بیمه‌شده روشن باشد.","source":"بریف فرضی، خواندن وضعیت و تکمیل مدارک"},
-    {"decision":"یادداشت داخلی از پیام قابل مشاهدهٔ بیمه‌شده متمایز باشد.","source":"بریف فرضی، وظایف میز کار کارشناس"},
-    {"decision":"پیش از ثبت، فرصت مرور و اصلاح وجود داشته باشد.","source":"بریف فرضی، گزارش مغایرت سابقه"},
-    {"decision":"خوانایی و پیدا کردن پرونده با تراکم متعادل حفظ شود.","source":"مصاحبهٔ مدیر محصول، تراکم هر دو پنل و شیوهٔ کار صف"}
+    {
+      "title": "شفافیت اقدام بعدی",
+      "decision": "در هر وضعیت، اقدام بعدی بیمه‌شده را روشن نمایش دهید.",
+      "source": "بریف فرضی، خواندن وضعیت و تکمیل مدارک"
+    },
+    {
+      "title": "تفکیک یادداشت داخلی",
+      "decision": "یادداشت داخلی کارشناس را از پیام قابل مشاهدهٔ بیمه‌شده جدا کنید.",
+      "source": "بریف فرضی، وظایف میز کار کارشناس"
+    },
+    {
+      "title": "مرور پیش از ثبت",
+      "decision": "پیش از ثبت نهایی، امکان مرور و اصلاح اطلاعات را فراهم کنید.",
+      "source": "بریف فرضی، گزارش مغایرت سابقه"
+    },
+    {
+      "title": "تراکم متعادل و خوانا",
+      "decision": "خوانایی و یافتن پرونده را با تراکم متعادل حفظ کنید.",
+      "source": "مصاحبهٔ مدیر محصول، تراکم هر دو پنل و شیوهٔ کار صف"
+    }
   ],
   "inputs": {
     "productBrief": "examples/social-insurance-pm/product-brief.md"
@@ -19,7 +35,23 @@
   "discoverySummary": {
     "palette": "رسمی و سازمانی با فیروزه‌ای تیره و سطوح خنثی",
     "themeMode": "light",
-    "appShell": "پوستهٔ مرجع نصر برای هر دو نقش؛ اولویت دیده‌شدن اقدامات روی موبایل بیمه‌شده و حفظ دسترسی به فیلترهای صف در میز کار کارشناس",
+    "appShell": {
+      "showcaseId": "app-shell",
+      "previews": [
+        {
+          "label": "میز کار دسکتاپ",
+          "layout": "sidebar",
+          "footer": false,
+          "collapsible": true
+        },
+        {
+          "label": "نمای موبایل",
+          "layout": "top",
+          "footer": false,
+          "collapsible": false
+        }
+      ]
+    },
     "density": "متعادل در هر دو پنل",
     "visualTone": "رسمی، خوانا و متکی به توکن‌ها و کامپوننت‌های نصر",
     "followUps": [
@@ -34,6 +66,19 @@
       {
         "question": "کارشناس چگونه پرونده را پیدا کند و نتیجه را اعلام کند؟",
         "answer": "تصمیم واگذارشده به ایجنت: جست‌وجوی کد پیگیری و فیلتر وضعیت، قدیمی‌ترین درخواست‌های باز در ابتدا، توضیح قابل ارسال جدا از یادداشت داخلی."
+      }
+    ],
+    "typographySpecimens": [],
+    "usageGuidelines": [
+      {
+        "title": "تفکیک یادداشت داخلی و پیام عمومی",
+        "do": "مخاطب یادداشت داخلی را با نشانه، سطح متمایز و متن صریح مشخص کنید.",
+        "avoid": "یادداشت داخلی کارشناس را در کنار متن ارسالی به بیمه‌شده بدون تفکیک قرار ندهید."
+      },
+      {
+        "title": "حفظ داده هنگام مرور فرم",
+        "do": "در بازگشت از مرحلهٔ مرور به ویرایش، مقادیر واردشدهٔ کاربر را حفظ کنید.",
+        "avoid": "با بازگشت کاربر برای اصلاح خطا، فیلدهای پرشده را پاک نکنید."
       }
     ]
   },
@@ -91,10 +136,17 @@
   ],
   "requirements": [
     {
+      "id": "app-shell",
+      "description": "پوستهٔ عمومی با هدر و ناوبری سازگار با نقش و عرض صفحه.",
+      "sources": [
+        "Product Brief، نیازهای نقش‌ها و پنل‌ها"
+      ]
+    },
+    {
       "id": "insurance-history",
       "description": "فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده.",
       "sources": [
-        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "examples/social-insurance-pm/product-brief.md",
         "تصمیم‌های مصاحبهٔ همین گفتگو"
       ]
     },
@@ -102,7 +154,7 @@
       "id": "discrepancy-intake",
       "description": "دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی.",
       "sources": [
-        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "examples/social-insurance-pm/product-brief.md",
         "تصمیم‌های مصاحبهٔ همین گفتگو"
       ]
     },
@@ -110,7 +162,7 @@
       "id": "document-completion",
       "description": "موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود.",
       "sources": [
-        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "examples/social-insurance-pm/product-brief.md",
         "تصمیم‌های مصاحبهٔ همین گفتگو"
       ]
     },
@@ -118,7 +170,7 @@
       "id": "request-timeline",
       "description": "گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد.",
       "sources": [
-        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "examples/social-insurance-pm/product-brief.md",
         "تصمیم‌های مصاحبهٔ همین گفتگو"
       ]
     },
@@ -126,7 +178,7 @@
       "id": "review-work-queue",
       "description": "جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند.",
       "sources": [
-        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "examples/social-insurance-pm/product-brief.md",
         "تصمیم‌های مصاحبهٔ همین گفتگو"
       ]
     },
@@ -134,7 +186,7 @@
       "id": "case-review",
       "description": "درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود.",
       "sources": [
-        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "examples/social-insurance-pm/product-brief.md",
         "تصمیم‌های مصاحبهٔ همین گفتگو"
       ]
     },
@@ -142,13 +194,29 @@
       "id": "review-outcome",
       "description": "کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد.",
       "sources": [
-        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "examples/social-insurance-pm/product-brief.md",
         "تصمیم‌های مصاحبهٔ همین گفتگو"
       ]
     }
   ],
   "conflicts": [],
   "items": [
+    {
+      "id": "app-shell",
+      "kind": "pattern",
+      "name": "پوستهٔ نقش‌محور",
+      "tier": 1,
+      "requirementIds": [
+        "app-shell"
+      ],
+      "nasrExports": [
+        "Button"
+      ],
+      "approach": "پوستهٔ مرجع با هدر و ناحیهٔ ناوبری قابل تنظیم.",
+      "states": [
+        "default"
+      ]
+    },
     {
       "id": "insurance-history",
       "kind": "pattern",
@@ -298,9 +366,9 @@
     }
   ],
   "approval": {
-    "status": "pending",
-    "approvedAt": null,
-    "planHash": null
+    "status": "approved",
+    "approvedAt": "2026-12-12T11:39:50.227Z",
+    "planHash": "9bd616617ff2301a0dfc256fbcd5109ecba76c3319b3f7c7fc1f87ec7e2ab0c9"
   },
   "foundation": {
     "primary": "--ds-color-background-primary",
@@ -316,5 +384,71 @@
     "body": "--ds-type-desktop-body-medium",
     "caption": "--ds-type-desktop-label-small",
     "spacing": "--ds-spacing-6"
-  }
+  },
+  "coverageMatrix": [
+    {
+      "requirementId": "app-shell",
+      "briefRef": "Product Brief، نیازهای نقش‌ها و پنل‌ها",
+      "need": "پوستهٔ عمومی با هدر و ناوبری سازگار با نقش و عرض صفحه.",
+      "coveredBy": [
+        "app-shell"
+      ]
+    },
+    {
+      "requirementId": "insurance-history",
+      "briefRef": "examples/social-insurance-pm/product-brief.md",
+      "need": "فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده.",
+      "coveredBy": [
+        "insurance-history"
+      ]
+    },
+    {
+      "requirementId": "discrepancy-intake",
+      "briefRef": "examples/social-insurance-pm/product-brief.md",
+      "need": "دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی.",
+      "coveredBy": [
+        "discrepancy-intake"
+      ]
+    },
+    {
+      "requirementId": "document-completion",
+      "briefRef": "examples/social-insurance-pm/product-brief.md",
+      "need": "موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود.",
+      "coveredBy": [
+        "document-completion"
+      ]
+    },
+    {
+      "requirementId": "request-timeline",
+      "briefRef": "examples/social-insurance-pm/product-brief.md",
+      "need": "گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد.",
+      "coveredBy": [
+        "request-timeline"
+      ]
+    },
+    {
+      "requirementId": "review-work-queue",
+      "briefRef": "examples/social-insurance-pm/product-brief.md",
+      "need": "جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند.",
+      "coveredBy": [
+        "review-work-queue"
+      ]
+    },
+    {
+      "requirementId": "case-review",
+      "briefRef": "examples/social-insurance-pm/product-brief.md",
+      "need": "درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود.",
+      "coveredBy": [
+        "case-review"
+      ]
+    },
+    {
+      "requirementId": "review-outcome",
+      "briefRef": "examples/social-insurance-pm/product-brief.md",
+      "need": "کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد.",
+      "coveredBy": [
+        "review-outcome"
+      ]
+    }
+  ]
 }

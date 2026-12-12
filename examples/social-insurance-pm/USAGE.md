@@ -1,6 +1,12 @@
 # مصرف الگوهای عمومی دیزاین‌سیستم
 
-پروژهٔ مرجع نصر را در `nasr-app/` و نمونه‌های تعاملی را در `/gallery` ببینید. برای مصرف مستقل، `design-system/` را در `src/design-system/` قرار دهید و alias و ترتیب CSS را از `ds-contract.json` بگیرید.
+پروژهٔ مرجع نصر را در `nasr-app/` و نمونه‌های تعاملی را در `/gallery` ببینید. برای نصب یا به‌روزرسانی مستقل پس از استخراج ZIP، دستور زیر را اجرا کنید:
+
+```powershell
+node install-design-system.mjs ./design-system <consumer-project>
+```
+
+فایل موجود `src/design-system/styles/custom-overrides.css` مصرف‌کننده در به‌روزرسانی حفظ می‌شود. استایل `@/design-system/styles/index.css` را یک‌بار در layout وارد کنید؛ این فایل به ترتیب `theme-overrides.css` و `custom-overrides.css` را شامل می‌شود. alias، وابستگی‌ها و فایل `tokens.dtcg.json` در `ds-contract.json` ثبت شده‌اند.
 
 `AppShell` و نوع `AppShellProps` از `@/design-system` صادر می‌شوند. `brand`، `actions`، `links`، `activeHref` و `menuLabel` را از محصول تأمین کنید. `layout` بین `side` و `top` انتخاب می‌شود. `footer` اختیاری است و `children` محتوای قاب را می‌گیرد. منو در عرض کمتر از ۷۶۸ پیکسل جمع می‌شود.
 
