@@ -11,7 +11,7 @@
 | ورودی | نیاز | محتوای مورد انتظار |
 | --- | --- | --- |
 | **Product Brief** | ورودی اصلی | نام محصول، مسئله و هدف، کاربران و نقش‌ها، ۳ تا ۵ کار اصلی، کانال و دستگاه هدف، زبان/جهت، محدودیت‌های برند و دسترس‌پذیری و نتیجهٔ مطلوب. |
-| **پاسخ‌های مصاحبهٔ مدیر محصول** | بستن تصمیم‌های باز | پالت رنگ، حالت تم (`light` / `dark` / `dual`)، تراکم، گردی گوشه‌ها، نوع پوسته (`sidebar` / `top` / ترکیبی) و نیازهای تایپوگرافی/اسکریپت (مانند شناسه‌های ترکیبی LTR/RTL یا زمان‌سنج‌های عددی). |
+| **پاسخ‌های مصاحبهٔ مدیر محصول** | بستن تصمیم‌های باز | بر پایهٔ **ممیزی سه‌بخشی اسناد** (قطعی‌شده / غایب / مبهم یا متعارض) و **۸ محور Step A** شامل حالت تم (`light`/`dark`/`dual` و محیط نوری هر نقش)، پالت/دارایی‌های برند، اولویت موبایل/دسکتاپ هر نقش، پوسته، تراکم، لحن بصری، تایپوگرافی/اسکریپت و الگوهای Tier 2/مالکیت دیزاین‌سیستم. |
 | **تأیید صریح برنامه** | پیش از ورود به فاز ساخت | تأیید نسخهٔ دقیق `ds-plan.json` (شامل کد رنگ‌های هگز هر تم فعال، Tierها و حل تعارض‌ها) که با زمان و هش SHA-256 ثبت می‌شود. |
 | **PRD، سند شناخت، Backlog یا راهنمای برند** | تکمیلی | ایجنت هر تناقض مؤثر بر UI میان این اسناد را در `conflicts` ثبت می‌کند و پیش از نهایی‌کردن برنامه از مدیر محصول تعیین تکلیف می‌خواهد. |
 
@@ -39,7 +39,7 @@
 | مرحله | کار ایجنت یا ابزار | هدف |
 | --- | --- | --- |
 | ۱. کفایت ورودی | بررسی بریف؛ طرح ۱ تا ۲ سؤال کوتاه در صورت ابهام در دامنه یا کاربران | ردیابی مستقیم برنامه به نیاز واقعی |
-| ۲. مصاحبهٔ دومرحله‌ای | **Step A** (گزینه‌های بی‌طرف) و **Step B** (سؤال‌های تک‌موضوعی و حل تعارض‌های `conflicts`) | انتخاب آگاهانهٔ تم، رنگ، تراکم و پوسته |
+| ۲. ممیزی سه‌بخشی و مصاحبهٔ دومرحله‌ای | **ممیزی سه‌بخشی اسناد** (قطعی‌شده / غایب / متعارض)، سپس **Step A** (پرسش ۸ محور باز با گزینه‌های بی‌طرف، از جمله تم روشن/تیره/دوگانه و اولویت موبایل/دسکتاپ هر نقش) و **Step B** (رفع تک‌سؤالی ابهام‌ها، `conflicts` و ثبت موارد تفویض‌شده) | اطمینان از اینکه هیچ تصمیم غایبی حدس زده نمی‌شود و هیچ پاسخی بی‌اثر نمی‌ماند |
 | ۳. تطبیق با کاتالوگ | خواندن [nasr-catalog.md](../catalog/nasr-catalog.md)، [قواعد مصرف](../catalog/nasr-usage-notes.json) و سپس Props/توکن‌های مرتبط | جلوگیری از بازسازی اجزای موجود و API خیالی |
 | ۴. تولید برنامهٔ نسخهٔ ۴ | نوشتن `ds-plan.json` (`schemaVersion: 4`, `approval.status: "pending"`) و اجرای `scripts/render-ds-plan.mjs` | تولید خودکار جدول کد رنگ‌های هگز هر تم، ماتریس پوشش نیازها و اصول طراحی در `ds-plan.md` |
 | ۵. تأیید و قفل هش | اجرای `scripts/approve-ds-plan.mjs` پس از تأیید صریح مدیر محصول | تضمین تطابق دقیق نسخهٔ ساخته‌شده با نسخهٔ تأییدشده |
@@ -72,7 +72,7 @@
 | [docs/design-system-agent-prompt.md](design-system-agent-prompt.md) | پرامپت سیستمی مرجع، قواعد لحن فارسی، حذف تکرار راهنمای مصرف و استانداردهای RTL/موبایل |
 | [schemas/ds-plan.schema.json](../schemas/ds-plan.schema.json) و [schemas/ds-contract.schema.json](../schemas/ds-contract.schema.json) | قراردادهای JSON نسخهٔ ۴ (اعتبارسنجی با AJV 2020) |
 | [scripts/render-ds-plan.mjs](../scripts/render-ds-plan.mjs) | تولید/به‌روزرسانی خودکار جدول کد رنگ‌های هگز هر تم، ماتریس پوشش و اصول طراحی در `ds-plan.md` |
-| [scripts/approve-ds-plan.mjs](../scripts/approve-ds-plan.mjs) و [scripts/ds-run.mjs](../scripts/ds-run.mjs) | اعتبارسنجی ساختار و ثبت زمان و هش SHA-256 برنامه |
+| [scripts/approve-ds-plan.mjs](../scripts/approve-ds-plan.mjs) و [scripts/ds-run.mjs](../scripts/ds-run.mjs) | اعتبارسنجی ساختار، رد کردن برنامه‌های دارای تعارضِ بدون `resolution` (در `conflicts`) و ثبت زمان و هش SHA-256 برنامه |
 | [scripts/build-ds-gallery.mjs](../scripts/build-ds-gallery.mjs) و [scripts/dtcg-export.mjs](../scripts/dtcg-export.mjs) | مونتاژ گالری، تولید `theme-overrides.css` و `tokens.dtcg.json` و افزودن `custom-overrides.css` به `styles/index.css` |
 | [scripts/verify-ds-gallery.mjs](../scripts/verify-ds-gallery.mjs) | بررسی ۶ گیت: `visibleContent` (شامل مرز تک‌تک کنترل‌های تعاملی در `390px`)، `shellPagination` (فلش بیرونی RTL)، `contrast` (AA در هر تم)، `lint` (`eslint --max-warnings=0` و نبود رنگ ثابت/جهت فیزیکی)، `accessibility` (`axe-core` WCAG 2.1 AA) و `sourceIntegrity` |
 | [scripts/package-design-system.mjs](../scripts/package-design-system.mjs) و [scripts/verify-consumer-handoff.mjs](../scripts/verify-consumer-handoff.mjs) | بسته‌بندی ایمن بدون تکرار پیشوند پروژه و آزمون نصب/بیلد/رندر مستقل روی همان بایت‌های ZIP |

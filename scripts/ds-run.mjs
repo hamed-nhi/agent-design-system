@@ -93,6 +93,9 @@ export async function loadPlan(file, approved = true) {
       throw new Error(`Unknown requirement reference in ${item.id}`);
     }
   }
+  if (approved && plan.conflicts.some(({ resolution }) => !resolution?.trim())) {
+    throw new Error("All logged conflicts must have a recorded resolution before approval");
+  }
   if (approved && (plan.approval.status !== "approved" || plan.approval.planHash !== planHash(plan))) {
     throw new Error("Plan is unapproved or its contents changed after approval");
   }

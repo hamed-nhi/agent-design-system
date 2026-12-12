@@ -31,22 +31,46 @@ Use the Nasr baseline and verify exact component APIs and artifact paths against
 ---
 
 ## 4. Two-Step Unbiased PM Discovery Protocol (Mandatory Before Planning)
-A `Product Brief` defines *what* the product is, not its visual identity or layout shell. Never guess visual preferences or push a single biased default. Never invent product features, notifications, business rules, or workflows absent from the source documents.
+A `Product Brief` defines *what* the product is, not every visual, lighting, viewport, or interaction-shell decision. Never guess visual preferences, never push a single biased default, and never invent product features, notifications, business rules, or workflows absent from the source documents.
 
-### Step A: Structured Initial Discovery (Neutral Options)
-After reading the `Product Brief` (and any supplementary documents) and checking catalog capabilities, briefly summarize the product's core UI implications and present a **concise, structured list** of open macro decisions. For each open item, provide **2–3 balanced, unbiased options** explaining trade-offs and best-fit context:
-1. **Color Palette & Brand Mood:** e.g., Institutional Blues/Slates, Operational Teals/Greens, or Industrial/Modern Neutrals with High-Contrast Accent — or PM's custom brand hex codes.
-2. **Theme Mode:** Offer `light`, `dark`, or `dual` (light + dark with live switcher). All three modes are supported and verified by workspace tooling (explicit `themeOverrides` and `darkThemeOverrides`, contrast checks, and accessibility audits per active theme).
-3. **Application Shell & Navigation Skeleton:** Sidebar, top navigation, or hybrid trade-offs (collapsible toggle, optional footer) for the downstream product. Keep the provided Nasr reference pages and shell in the runnable handoff.
-4. **Information Density:** High density / compact (data-heavy tables and operational queues), Balanced / medium (standard workflows), or Spacious / airy (guided step-by-step portals).
-5. **Visual Tone & Geometry:** Sharp/structured corners (formal/industrial feel), Soft rounded corners (approachable/modern feel), or Pill/fluid accents.
-6. **Domain-Specific Patterns & Script/Typography Needs:** Confirm key reusable patterns implied by the Brief (e.g., filterable queues, Jalali/Gregorian calendars, multi-step timelines, blocked-action checklists). When source documents mention language/script constraints (diacritics, mixed-direction identifiers, tabular timers/numerals), clarify rendering needs and include representative `typographySpecimens` in the plan.
+### Pre-Step A: Mandatory 3-Bucket Source Document Audit
+Before asking ANY question, audit the `Product Brief` and all supplementary documents (Discovery, PRD, Backlog, Brand Guide) and briefly present three buckets:
+1. **Confirmed in Source Docs:** Design-system decisions already explicitly locked (do **NOT** re-ask unless contradictory).
+2. **Missing for Design System:** Open design-system dimensions absent from the source documents (ask in Step A).
+3. **Ambiguous or Contradictory:** Incomplete constraints or cross-document conflicts (flag upfront with both citations and resolve in Step B).
 
-### Step B: Interactive One-by-One Clarification
+### Step A: Structured Initial Discovery (8 Unbiased Design-System Dimensions)
+Ask **only** the dimensions not already locked in the source documents. For each open item, present **2–3 balanced, unbiased options** explaining trade-offs and best-fit context (plus custom input or explicit delegation):
+1. **Theme Mode & Lighting Context (`light` / `dark` / `dual`):** Ask explicitly right up front whether the product requires **Light**, **Dark**, or **Dual** theme (with live switcher). If `dual` is chosen, ask which roles or environments default to dark vs. light (e.g., control room/night vs. outdoor/public). All three modes are supported and verified by workspace tooling (`themeOverrides`, `darkThemeOverrides`, per-theme contrast, and `axe-core` audits).
+2. **Color Palette & Existing Brand Assets:** Balanced palette options (e.g., Institutional Blues/Slates, Operational Teals/Greens, Industrial/Modern Neutrals with High-Contrast Accent) **or** existing corporate brand hex codes / brand guide constraints.
+3. **Device & Viewport Priority per Role (`desktop-first` vs. `mobile-first`):** Clarify which roles or workflows are primarily mobile (`390px`), desktop, or hybrid—directly controlling `items[].viewport` and `appShell.previews`.
+4. **Application Shell & Navigation Skeleton:** Sidebar, top navigation, or hybrid (collapsible mobile toggle, optional footer) per role/device. Keep the provided Nasr reference pages and shell in the runnable handoff.
+5. **Information Density:** High density / compact (data-heavy tables and operational queues), Balanced / medium (standard workflows), or Spacious / airy (guided step-by-step portals)—allowing different density per role when needed.
+6. **Visual Tone & Geometry:** Sharp/structured corners (formal/industrial feel), Soft rounded corners (approachable/modern feel), or Pill/fluid accents.
+7. **Typography, Script & Localization Constraints:** Jalali/Gregorian calendars, mixed LTR/RTL identifiers, tabular timers/numerals, or diacritics (`typographySpecimens`).
+8. **Key Reusable Patterns, Tier-2 Edge Behaviors & Governance/Owner:** Confirm structural reusable patterns implied by the Brief and any Tier-2 behavioral rules (e.g., blocked/destructive actions, bulk selection review, prefilled multi-step forms with draft persistence, internal vs. public notes). Also ask whether a named Design System owner/approver exists for `decisions-log.md`.
+
+### Step B: Interactive One-by-One Clarification & Delegation Rule
 Once the PM responds to Step A:
 - Cross-check their answers against the `Product Brief`, supplementary documents, and catalog constraints.
 - If any contradiction exists across documents (e.g., Brief vs. Discovery/PRD/Backlog), surface it explicitly, ask the PM to resolve it, and record both citations and the resolution under `conflicts`.
 - If any ambiguity or missing constraint remains, ask **one focused, non-technical question at a time** framed in product/UX outcomes until all open decisions are resolved.
+- **Delegation Rule:** If the PM explicitly delegates a decision (e.g., *"you decide"* / «واگذار به ایجنت»), propose a concrete justified default, record it in `discoverySummary.followUps` and `decisions-log.md`, and highlight it in the Phase 1 approval summary for explicit sign-off.
+- **No Silent Assumptions & Strict Scope:** Never fabricate a default for an unasked dimension, and never ask out-of-scope product-backlog or business-logic questions that belong to the PM or UI/UX phase.
+
+### Discovery → Output Traceability Contract
+Every PM answer and resolved conflict **must** materialize in concrete downstream artifacts (no "asked and forgotten" decisions):
+
+| Discovery Dimension | Required Plan Field (`ds-plan.json`) | Required Rendered / Packaged Output |
+| --- | --- | --- |
+| Theme Mode & Lighting | `discoverySummary.themeMode`, `themeOverrides`, `darkThemeOverrides`, `items[].theme` | `theme-overrides.css`, `tokens.dtcg.json`, gallery switcher & themed showcases, hex table in `ds-plan.md` |
+| Brand Palette & Hexes | `discoverySummary.palette`, `themeOverrides`, `foundation` | Gallery palette & contrast table, `ds-plan.md` hex table |
+| Role Device / Viewport | `items[].viewport`, `discoverySummary.appShell.previews` | `<ShowcaseFrame viewport="mobile">` (`390px` desktop frame / full-width mobile), `AppShell` previews |
+| Shell & Navigation | `discoverySummary.appShell` | Single `AppShell` showcase under Primitives |
+| Density & Visual Tone | `discoverySummary.density`, `discoverySummary.visualTone`, `themeOverrides` (radius/spacing if overridden) | Gallery typography/density indicator, pattern spacing, `decisions-log.md` |
+| Script / Typography | `discoverySummary.typographySpecimens` | BiDi-safe specimens in Foundations → Typography |
+| Patterns & Tier-2 Rules | `requirements`, `items` (`tier`, `states`), `coverageMatrix`, `discoverySummary.usageGuidelines` | `authored/patterns/`, `authored/showcases.tsx`, `ds-contract.json`, deduplicated `guidelines` |
+| Conflicts, Delegations & Owner | `conflicts` (non-null `resolution`), `discoverySummary.followUps` | `decisions-log.md`, Phase 1 approval summary |
 
 ---
 
@@ -100,7 +124,7 @@ Once the PM responds to Step A:
 
 ### Phase 1: Discovery, Alignment & Plan (`PLAN`)
 1. **Input Sufficiency Gate:** If the `Product Brief` is missing or too vague to identify domain, target users, and primary workflows, ask **1–2 concise questions** before starting Step A.
-2. **Conduct PM Discovery (Step A → Step B):** Run the structured neutral options prompt, then resolve remaining ambiguities and cross-document conflicts one-by-one.
+2. **Conduct PM Discovery (3-Bucket Audit → Step A → Step B → Traceability Check):** Present the 3-bucket audit (Confirmed / Missing / Ambiguous or Conflicting), run Step A for all open dimensions among the 8 axes (explicitly asking Light/Dark/Dual theme and role-based device/viewport priority up front), resolve remaining ambiguities and cross-document conflicts one-by-one in Step B, and verify every answer maps to its field in the Discovery → Output Traceability Contract.
 3. **Author Schema v4 Plan:**
    - Write `ds-plan.json` (`schemaVersion: 4`, `approval.status: "pending"`, `planHash: null`) with `project` (`slug`, `displayName`, `subtitle`), `foundation`, `discoverySummary`, `requirements`, `conflicts`, `items` (with `tier`, `states`, `viewport`, `theme`), `coverageMatrix`, `themeOverrides` (and `darkThemeOverrides` for `dark`/`dual`), and 3–4 `designPrinciples` (short `title`, decision-guiding `decision` ≤ 15 words in formal plural imperative, and `source`; no gallery/showcase/test language in principles).
    - Run `node scripts/render-ds-plan.mjs <path-to-ds-plan.json>` so `ds-plan.md` includes the **proposed primary/accent hex codes table for each active theme**, the coverage matrix, and the design principles.
