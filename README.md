@@ -4,9 +4,9 @@
 
 برای شروع، ورودی‌ها، منطق هر مرحله، نحوهٔ باز کردن ZIP و چک‌لیست بازبینی گالری را در [راهنمای استفاده و پذیرش](docs/USAGE-AND-ACCEPTANCE.md) ببینید.
 
-نمونه‌های آماده شامل [تأمین اجتماعی نسخهٔ ۸](exports/social-insurance-pm-social-insurance-pm-v8-ds.zip) با هفت الگو و [سلامت‌یار](exports/clinic-clinic-20261209-v1-ds.zip) با الگوهای صف پذیرش و انتخاب ساعت نوبت هستند.
+نمونهٔ اصلی این مخزن [مدیریت حوادث شبکه برق](examples/power-grid/) است: دو تم روشن و تیره، صف حوادث، مأموریت میدانی، قفل ایمنی و استعلام مشترک. ورودی محصول، تصمیم‌های مصاحبه، برنامه و سورس الگوها کنار هم قرار دارند تا اجرای نمونه قابل بازتولید باشد.
 
-گالری جدید پنج بخش دارد. اصول طراحی با ارجاع به بریف یا مصاحبه از `designPrinciples` در برنامه خوانده می‌شوند و شناسهٔ اجرا و تاریخ ثبت تأیید کنار هویت محصول دیده می‌شوند. نمونهٔ قابل بازتولید در [examples/social-insurance-pm](examples/social-insurance-pm/) است.
+گالری پنج بخش دارد. اصول طراحی با ارجاع به بریف یا مصاحبه از `designPrinciples` در برنامه خوانده می‌شوند و شناسهٔ اجرا و تاریخ ثبت تأیید کنار هویت محصول دیده می‌شوند. نمونهٔ دیگری از تأمین اجتماعی نیز در [examples/social-insurance-pm](examples/social-insurance-pm/) قرار دارد.
 
 برای کنترل‌های کنار هم، `data-ds-control-row` را روی گروه مستقیم کنترل‌ها قرار دهید. آزمون این گروه‌ها به مرورگر Chromium نصب‌شده و اجرای محلی نیاز دارد. قبل از اجرای verifier، مسیر Chrome یا Edge را در `DS_GALLERY_BROWSER` تنظیم کنید. آزمون در عرض ۱۴۴۰ و ۳۹۰ پیکسل اجرا می‌شود. برای شمارهٔ گام فارسی از قرارداد `data-ds-step-number` همراه با `bdi` استفاده کنید.
 
@@ -30,7 +30,7 @@
 2. پس از تأیید صریح مدیر محصول، اسکریپت تأیید هش برنامه را ثبت می‌کند. ایجنت فایل‌های `authored/patterns/`، ثبت نمونه‌ها در `authored/showcases.tsx` و قرارداد مصرف را آماده می‌کند.
 3. ابزار ساخت، صفحات نمونهٔ نصر، الگوها و تم تأییدشده را وارد پروژه می‌کند. بررسی TypeScript، بیلد و آزمون HTTP صفحه‌ها، نشست آموزشی و گالری باید موفق شوند تا ZIP صادر شود.
 
-نصر پیش‌فرض ساختار پروژه و کاتالوگ اجزاست. تصمیم‌های کاربر دربارهٔ رنگ، تراکم، تم، پوستهٔ محصول و الگوها در برنامهٔ تأییدشده ثبت می‌شوند. برنامه در کنار پروژهٔ مرجع نصر به ایجنت UI/UX منتقل می‌شود. تعویض تم روشن و تاریک در زمان اجرا به پشتیبانی جداگانه نیاز دارد.
+نصر قالب اجرایی پیش‌فرض و یکی از کاتالوگ‌های در دسترس است. تصمیم‌های کاربر دربارهٔ رنگ، تراکم، تم، پوستهٔ محصول و الگوها در برنامهٔ تأییدشده ثبت می‌شوند. برنامه در کنار پروژهٔ مرجع نصر به ایجنت UI/UX منتقل می‌شود. تم روشن، تیره و دوتمی با توکن‌های مجزا، تعویض تم در گالری، بررسی کنتراست و بررسی دسترس‌پذیری پشتیبانی می‌شوند.
 
 ## قالب اجرایی در بسته
 
@@ -38,18 +38,18 @@
 - `design-system/` همان اجزا، تم و الگوهای قابل مصرف مستقل را دارد. برنامهٔ تأییدشده، `ds-contract.json`، `USAGE.md` و `decisions-log.md` کنار آن هستند.
 - ورود آموزشی بدون رمز انجام می‌شود و داده‌ها و تغییرات به همان نشست محلی محدودند. در فاز توسعه، نقطه‌های اتصال IAM و سرویس کاربران در `nasr-app/src/shared/` جایگزین می‌شوند.
 
-## اجرای نمونهٔ سلامت‌یار
+## اجرای نمونهٔ مدیریت حوادث شبکه برق
 
-پیش‌نیازها Node.js 24، npm و Python 3 هستند. دستورها را در PowerShell و از همین پوشه اجرا کنید. شناسهٔ اجرا باید تازه باشد. تأیید این نمونه به مصاحبهٔ شبیه‌سازی‌شدهٔ [سلامت‌یار](examples/clinic-pm-discovery.md) مربوط است.
+پیش‌نیازها Node.js 24، npm و Python 3 هستند. دستورها را در PowerShell و از همین پوشه اجرا کنید. این نمونه تم دوگانه دارد و قانون قفل ایمنی آن در بسته به‌صورت نمونهٔ رابط کاربری است؛ تأیید HSE و اتصال به سامانهٔ عملیاتی باید جداگانه انجام شوند.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 npm.cmd ci --prefer-offline --no-audit --no-fund
 
-$runId = 'clinic-demo-1'
+$runId = 'power-grid-demo-1'
 $run = "generated/ds-runs/$runId"
-$fixture = 'examples/clinic'
+$fixture = 'examples/power-grid'
 New-Item -ItemType Directory -Path $run | Out-Null
 Copy-Item "$fixture/ds-plan.json","$fixture/ds-plan.md","$fixture/USAGE.md","$fixture/decisions-log.md" $run
 Copy-Item "$fixture/authored" $run -Recurse
@@ -64,10 +64,10 @@ node scripts/build-ds-gallery.mjs $runId
 $env:DS_GALLERY_BROWSER = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 node scripts/verify-ds-gallery.mjs $runId
 node scripts/package-design-system.mjs $runId
-npm.cmd --prefix "$run/clinic-gallery" run start -- --hostname 127.0.0.1 --port 3038
+npm.cmd --prefix "$run/power-grid-gallery" run start -- --hostname 127.0.0.1 --port 3038
 ```
 
-پس از اجرا، [ورود به قالب مرجع](http://127.0.0.1:3038/starter) یا [گالری محلی](http://127.0.0.1:3038/gallery) را باز کنید. گزارش `verification.json` در پوشهٔ اجرا و بستهٔ `clinic-clinic-demo-1-ds.zip` در `exports/` ساخته می‌شوند. پس از تغییر سورس کاتالوگ می‌توانید آن را با `npm.cmd run catalog` به‌روز کنید.
+پس از اجرا، [ورود به قالب مرجع](http://127.0.0.1:3038/starter) یا [گالری محلی](http://127.0.0.1:3038/gallery) را باز کنید. گزارش `verification.json` در پوشهٔ اجرا و بستهٔ `power-grid-demo-1-ds.zip` در `exports/` ساخته می‌شوند. پس از تغییر سورس کاتالوگ می‌توانید آن را با `npm.cmd run catalog` به‌روز کنید.
 
 در محیطی که اتصال Loopback محدود است، `node scripts/verify-ds-gallery.mjs <run-id> --in-process` همان مسیرهای Next.js ساخته‌شده، کوکی نشست و CSS را بدون باز کردن پورت بررسی می‌کند. روش اجرا در گزارش ثبت می‌شود.
 
@@ -76,7 +76,7 @@ npm.cmd --prefix "$run/clinic-gallery" run start -- --hostname 127.0.0.1 --port 
 برای بسته‌ای که طبق قرارداد `RecordTable` و `PrefillReviewForm` را صادر می‌کند، این آزمون یک پروژهٔ موقت Next.js می‌سازد. سورس مصرفی و دستورهای نصب را از `design-system/`، `ds-contract.json` و `USAGE.md` درون ZIP می‌خواند. برنامهٔ گالری داخل بسته در آزمون استفاده نمی‌شود.
 
 ```powershell
-node scripts/verify-consumer-handoff.mjs exports/social-insurance-pm-social-insurance-pm-v8-ds.zip generated/ds-runs/social-insurance-pm-v8/consumer-handoff.json
+node scripts/verify-consumer-handoff.mjs exports/power-grid-demo-1-ds.zip generated/ds-runs/power-grid-demo-1/consumer-handoff.json
 ```
 
 این دستور به Node.js، npm و Python نیاز دارد. گزارش شامل هش ZIP، شناسهٔ اجرا، هش برنامه و نتیجهٔ نصب، TypeScript، بیلد و رندر صفحهٔ مصرف‌کننده است.

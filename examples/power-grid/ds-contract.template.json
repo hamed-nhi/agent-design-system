@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 4,
+  "project": {
+    "slug": "power-grid",
+    "displayName": "مدیریت حوادث شبکه برق",
+    "subtitle": "دیسپاچینگ، عملیات میدانی و استعلام خاموشی"
+  },
+  "runId": "power-grid-plan-v1",
+  "designSystem": "nasr",
+  "planHash": "e8bb44b61caed34022cbfdd56bd7d8ae9fe15020e6c5022b9fbc2a7c50f7c62b",
+  "integration": {
+    "installPath": "src/design-system",
+    "entryPoint": "@/design-system",
+    "globalStyles": "@/design-system/styles/index.css",
+    "themeOverridesFile": "styles/theme-overrides.css",
+    "cssImportOrder": [
+      "@/design-system/styles/index.css"
+    ],
+    "aliases": {
+      "@/*": "./src/*"
+    },
+    "dependencies": {
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "jalaali-js": "2.0.1"
+    },
+    "customOverridesFile": "styles/custom-overrides.css",
+    "tokenExportFile": "tokens.dtcg.json",
+    "themeSwitching": {
+      "attribute": "data-theme",
+      "modes": [
+        "light",
+        "dark"
+      ]
+    }
+  },
+  "showcases": [
+    {
+      "id": "app-shell",
+      "states": [
+        "default"
+      ],
+      "exportName": "AppShell",
+      "importPath": "@/design-system"
+    },
+    {
+      "id": "incident-queue",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "exportName": "SearchableQueue",
+      "importPath": "@/design-system/patterns"
+    },
+    {
+      "id": "field-mission",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "exportName": "StatusTimeline",
+      "importPath": "@/design-system/patterns"
+    },
+    {
+      "id": "safety-lock",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "exportName": "BlockedAction",
+      "importPath": "@/design-system/patterns"
+    },
+    {
+      "id": "public-status",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "exportName": "AvailabilityCard",
+      "importPath": "@/design-system/patterns"
+    }
+  ],
+  "foundation": {
+    "primary": "--ds-color-background-primary",
+    "accent": "--ds-color-primary-600",
+    "surface": "--ds-color-background-main",
+    "border": "--ds-color-outline-2",
+    "neutral": "--ds-color-background-surface-2",
+    "info": "--ds-color-primary-100",
+    "success": "--ds-color-success-100",
+    "warning": "--ds-color-warning-100",
+    "danger": "--ds-color-error-100",
+    "heading": "--ds-type-desktop-header-medium",
+    "body": "--ds-type-desktop-body-medium",
+    "caption": "--ds-type-desktop-label-small",
+    "spacing": "--ds-spacing-6"
+  }
+}

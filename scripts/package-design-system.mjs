@@ -60,7 +60,9 @@ try {
   }
   const exports = path.join(root, "exports");
   await mkdir(exports, { recursive: true });
-  const destination = path.join(exports, `${plan.project.slug ?? plan.project}-${runId}-ds.zip`);
+  const projectSlug = plan.project.slug ?? plan.project;
+  const archiveId = runId === projectSlug || runId.startsWith(`${projectSlug}-`) ? runId : `${projectSlug}-${runId}`;
+  const destination = path.join(exports, `${archiveId}-ds.zip`);
   const candidate = path.join(run, `.${runId}-${process.pid}.candidate.zip`);
   const consumerReport = path.join(run, "consumer-verification.json");
   const deliveryReport = path.join(run, "delivery.json");

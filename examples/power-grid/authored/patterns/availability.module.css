@@ -1,0 +1,9 @@
+.card {
+  display: grid;
+  gap: var(--ds-spacing-6);
+  padding: var(--ds-spacing-6);
+  justify-items: start;
+}
+.card :is(h4, p, ul) {
+  margin: 0;
+}

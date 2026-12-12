@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 4,
+  "project": {
+    "slug": "power-grid",
+    "displayName": "مدیریت حوادث شبکه برق",
+    "subtitle": "دیسپاچینگ، عملیات میدانی و استعلام خاموشی"
+  },
+  "designSystem": "nasr",
+  "strategy": "theme-and-extend",
+  "foundation": {
+    "primary": "--ds-color-background-primary",
+    "accent": "--ds-color-primary-600",
+    "surface": "--ds-color-background-main",
+    "border": "--ds-color-outline-2",
+    "neutral": "--ds-color-background-surface-2",
+    "info": "--ds-color-primary-100",
+    "success": "--ds-color-success-100",
+    "warning": "--ds-color-warning-100",
+    "danger": "--ds-color-error-100",
+    "heading": "--ds-type-desktop-header-medium",
+    "body": "--ds-type-desktop-body-medium",
+    "caption": "--ds-type-desktop-label-small",
+    "spacing": "--ds-spacing-6"
+  },
+  "inputs": {
+    "productBrief": "examples/power-grid/product-brief.md",
+    "supplementary": [
+      "examples/power-grid/discovery.md"
+    ]
+  },
+  "designPrinciples": [
+    {
+      "title": "ایمنی روشن",
+      "decision": "خطر و محدودیت را با متن و نشانه نیز مشخص کنید",
+      "source": "سند شناخت R-1 و R-2"
+    },
+    {
+      "title": "خوانایی متناسب با محیط",
+      "decision": "چیدمان و تراکم را با محیط استفاده هماهنگ کنید",
+      "source": "سند شناخت CON-2 و CON-3؛ مصاحبه"
+    },
+    {
+      "title": "اطلاعات قابل اعتماد",
+      "decision": "زمان نامعلوم را صریح اعلام کنید",
+      "source": "سند شناخت R-3"
+    },
+    {
+      "title": "ساختار صنعتی",
+      "decision": "از ساختار واضح و گوشه‌های نسبتاً تیز استفاده کنید",
+      "source": "مصاحبه مدیر محصول"
+    }
+  ],
+  "discoverySummary": {
+    "palette": "خاکستری صنعتی با رنگ تأکیدی پرکنتراست و متمایز از رنگ خطر و هشدار؛ رنگ دقیق پس از سنجش کنتراست تعیین می‌شود",
+    "themeMode": "dual",
+    "appShell": {
+      "showcaseId": "app-shell",
+      "previews": [
+        {
+          "label": "ناوبری دسکتاپ و موبایل",
+          "layout": "sidebar",
+          "footer": false,
+          "collapsible": true
+        }
+      ]
+    },
+    "density": "دیسپاچینگ متراکم؛ موبایل و استعلام خلوت‌تر",
+    "visualTone": "صنعتی، رسمی، گوشه‌های نسبتاً تیز",
+    "followUps": [
+      {
+        "question": "بستن گروهی هنگام حضور اکیپ فعال؟",
+        "answer": "قفل کامل و نمایش فهرست اکیپ‌های مانع؛ نیازمند تأیید نهایی HSE"
+      }
+    ],
+    "typographySpecimens": [
+      {
+        "label": "شناسه فیدر",
+        "sample": "فیدر FD-204-N"
+      },
+      {
+        "label": "زمان خاموشی",
+        "sample": "۰۱:۲۳:۴۵"
+      }
+    ],
+    "usageGuidelines": [
+      {
+        "title": "شفافیت قفل ایمنی",
+        "do": "هنگام حضور اکیپ فعال، قفل گروهی و اکیپ‌های مانع را روشن نمایش دهید",
+        "avoid": "پیش از رفع مانع ایمنی، اقدام گروهی را فعال نکنید"
+      },
+      {
+        "title": "زمان نامعلوم",
+        "do": "وضعیت بررسی میدانی و زمان آخرین به‌روزرسانی را نمایش دهید",
+        "avoid": "زمان بازگشت تأییدنشده را قطعی اعلام نکنید"
+      }
+    ]
+  },
+  "themeOverrides": [
+    {
+      "token": "--ds-color-primary-500",
+      "value": "#0057a3",
+      "reason": "رنگ تأکیدی صنعتی متمایز از هشدار و خطر"
+    },
+    {
+      "token": "--ds-color-primary-600",
+      "value": "#004a8e",
+      "reason": "رنگ تأکیدی با کنتراست متن سفید"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "app-shell",
+      "description": "پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل",
+      "sources": [
+        "سند شناخت CON-2، CON-3 و CON-6"
+      ]
+    },
+    {
+      "id": "incident-queue",
+      "description": "نمایش چهار سطح شدت، فیدر، بار، زمان و فیلتر با نشانه غیررنگی",
+      "sources": [
+        "سند شناخت W-1 و R-1"
+      ]
+    },
+    {
+      "id": "field-mission",
+      "description": "مراحل مأموریت با کنترل خوانا و مناسب موبایل و دستکش؛ قابلیت استفاده عملی نیازمند آزمون میدانی است",
+      "sources": [
+        "سند شناخت W-2 و CON-3"
+      ]
+    },
+    {
+      "id": "safety-lock",
+      "description": "قفل کامل اقدام گروهی با وجود هر اکیپ فعال و نمایش فهرست اکیپ‌ها؛ تصمیم نهایی HSE باز است",
+      "sources": [
+        "سند شناخت W-3، W-4، R-2 و AMB-2؛ تصمیم کاربر"
+      ]
+    },
+    {
+      "id": "public-status",
+      "description": "شناسه اشتراک و وضعیت خاموشی؛ زمان نامعلوم بدون عدد ساختگی",
+      "sources": [
+        "سند شناخت W-5 و R-3"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "description": "بستن گروهی گزارش‌های فیدر در حضور اکیپ فعال",
+      "sources": [
+        "سند شناخت W-3، R-2 و AMB-2",
+        "خلاصه محصول بخش ۴-۴ و فرض B-2",
+        "تصمیم کاربر در مصاحبه"
+      ],
+      "resolution": "برای نمونه قفل کامل و نمایش همه اکیپ‌های فعال؛ تأیید نهایی HSE هنوز دریافت نشده و بهره‌برداری عملی منوط به آن است."
+    }
+  ],
+  "items": [
+    {
+      "id": "app-shell",
+      "kind": "pattern",
+      "name": "پوسته و ناوبری",
+      "tier": 1,
+      "requirementIds": [
+        "app-shell"
+      ],
+      "nasrExports": [
+        "AppShell"
+      ],
+      "approach": "پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل",
+      "states": [
+        "default"
+      ],
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "incident-queue",
+      "kind": "pattern",
+      "name": "صف حوادث",
+      "tier": 1,
+      "requirementIds": [
+        "incident-queue"
+      ],
+      "nasrExports": [
+        "Table",
+        "Badge",
+        "FilterBar",
+        "Search"
+      ],
+      "approach": "نمایش چهار سطح شدت، فیدر، بار، زمان و فیلتر با نشانه غیررنگی",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "field-mission",
+      "kind": "pattern",
+      "name": "مأموریت میدانی",
+      "tier": 2,
+      "requirementIds": [
+        "field-mission"
+      ],
+      "nasrExports": [
+        "Card",
+        "Badge",
+        "Button",
+        "Stepper"
+      ],
+      "approach": "مراحل مأموریت با کنترل خوانا و مناسب موبایل و دستکش؛ قابلیت استفاده عملی نیازمند آزمون میدانی است",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "safety-lock",
+      "kind": "pattern",
+      "name": "قفل ایمنی و مرور گروهی",
+      "tier": 2,
+      "requirementIds": [
+        "safety-lock"
+      ],
+      "nasrExports": [
+        "Card",
+        "Badge",
+        "Checkbox",
+        "Button"
+      ],
+      "approach": "قفل کامل اقدام گروهی با وجود هر اکیپ فعال و نمایش فهرست اکیپ‌ها؛ تصمیم نهایی HSE باز است",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "public-status",
+      "kind": "pattern",
+      "name": "استعلام مشترک",
+      "tier": 1,
+      "requirementIds": [
+        "public-status"
+      ],
+      "nasrExports": [
+        "Card",
+        "TextField",
+        "Badge",
+        "Button"
+      ],
+      "approach": "شناسه اشتراک و وضعیت خاموشی؛ زمان نامعلوم بدون عدد ساختگی",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "viewport": "mobile",
+      "theme": "light"
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-12-12T09:12:04.955Z",
+    "planHash": "86fe5d2f77553c52e1349bab549e32a38a6d281ded96d810a354d2100d616c58"
+  },
+  "coverageMatrix": [
+    {
+      "requirementId": "app-shell",
+      "briefRef": "سند شناخت CON-2، CON-3 و CON-6",
+      "need": "پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل",
+      "coveredBy": [
+        "app-shell",
+        "AppShell"
+      ]
+    },
+    {
+      "requirementId": "incident-queue",
+      "briefRef": "سند شناخت W-1 و R-1",
+      "need": "نمایش چهار سطح شدت، فیدر، بار، زمان و فیلتر با نشانه غیررنگی",
+      "coveredBy": [
+        "incident-queue",
+        "Table",
+        "Badge",
+        "FilterBar",
+        "Search"
+      ]
+    },
+    {
+      "requirementId": "field-mission",
+      "briefRef": "سند شناخت W-2 و CON-3",
+      "need": "مراحل مأموریت با کنترل خوانا و مناسب موبایل و دستکش؛ قابلیت استفاده عملی نیازمند آزمون میدانی است",
+      "coveredBy": [
+        "field-mission",
+        "Card",
+        "Badge",
+        "Button",
+        "Stepper"
+      ]
+    },
+    {
+      "requirementId": "safety-lock",
+      "briefRef": "سند شناخت W-3، W-4، R-2 و AMB-2؛ تصمیم کاربر",
+      "need": "قفل کامل اقدام گروهی با وجود هر اکیپ فعال و نمایش فهرست اکیپ‌ها؛ تصمیم نهایی HSE باز است",
+      "coveredBy": [
+        "safety-lock",
+        "Card",
+        "Badge",
+        "Checkbox",
+        "Button"
+      ]
+    },
+    {
+      "requirementId": "public-status",
+      "briefRef": "سند شناخت W-5 و R-3",
+      "need": "شناسه اشتراک و وضعیت خاموشی؛ زمان نامعلوم بدون عدد ساختگی",
+      "coveredBy": [
+        "public-status",
+        "Card",
+        "TextField",
+        "Badge",
+        "Button"
+      ]
+    }
+  ],
+  "darkThemeOverrides": [
+    {
+      "token": "--ds-color-text-on-surface",
+      "value": "#f1f5f9",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-text-on-surface-secondary",
+      "value": "#cbd5e1",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-text-on-surface-tertiary",
+      "value": "#aebac9",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-background-main",
+      "value": "#111827",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-background-surface-1",
+      "value": "#0b1220",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-background-surface-2",
+      "value": "#243244",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-background-surface-3",
+      "value": "#344256",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-background-surface-4",
+      "value": "#475569",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-background-inverse",
+      "value": "#101827",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-outline-2",
+      "value": "#64748b",
+      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+    },
+    {
+      "token": "--ds-color-text-primary",
+      "value": "#b4d8ff",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-primary-100",
+      "value": "#18374f",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-success-100",
+      "value": "#173e2a",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-success-700",
+      "value": "#b0e8bf",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-warning-100",
+      "value": "#4a3907",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-warning-700",
+      "value": "#f8db71",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-warning-900",
+      "value": "#ffe99b",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-error-100",
+      "value": "#4b2029",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    },
+    {
+      "token": "--ds-color-error-700",
+      "value": "#ffc4c9",
+      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+    }
+  ]
+}
