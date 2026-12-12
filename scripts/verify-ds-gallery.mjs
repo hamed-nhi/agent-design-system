@@ -318,12 +318,26 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
           };
           function arrow(role) {
             const button = document.querySelector('[data-pagination-arrow="' + role + '"]');
-            const path = button?.querySelector('svg path');
-            if (!path) return null;
+            const svg = button?.querySelector('svg');
+            const path = svg?.querySelector('path');
+            if (!path || !svg) return null;
             const start = path.getPointAtLength(0);
             const tip = path.getPointAtLength(path.getTotalLength() / 2);
             const matrix = path.getScreenCTM();
-            return {label:button.innerText.trim(), direction:Math.sign(tip.matrixTransform(matrix).x - start.matrixTransform(matrix).x), dir:getComputedStyle(button).direction};
+            const svgBox = svg.getBoundingClientRect();
+            const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+            let textLeft = Infinity, textRight = -Infinity;
+            while (walker.nextNode()) {
+              if (!walker.currentNode.textContent?.trim()) continue;
+              const range = document.createRange();
+              range.selectNodeContents(walker.currentNode);
+              const rect = range.getBoundingClientRect();
+              if (rect.width > 0) { textLeft = Math.min(textLeft, rect.left); textRight = Math.max(textRight, rect.right); }
+            }
+            const edge = textLeft <= textRight
+              ? (svgBox.left >= textRight - 2 ? 'right' : svgBox.right <= textLeft + 2 ? 'left' : 'inside')
+              : 'unknown';
+            return {label:button.innerText.trim(), direction:Math.sign(tip.matrixTransform(matrix).x - start.matrixTransform(matrix).x), edge, dir:getComputedStyle(button).direction};
           }
           const foundation = [...document.querySelectorAll('[data-foundation-group]')].map(node => {
             const bounds = node.getBoundingClientRect();
@@ -332,7 +346,31 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
             const specimens = [...node.querySelectorAll('[data-scale]')].map(el => ({scrollWidth:el.scrollWidth, clientWidth:el.clientWidth}));
             return {group:node.dataset.foundationGroup, scrollWidth:node.scrollWidth, clientWidth:node.clientWidth, specimens, clipped, count:figures.length, oneRow:figures.every(f => Math.abs(f.getBoundingClientRect().top - figures[0].getBoundingClientRect().top)<2)};
           });
+          const showcaseOverflow = [];
+          for (const showcase of document.querySelectorAll('[data-ds-showcase]')) {
+            if (showcase.hidden) continue;
+            const container = showcase.getBoundingClientRect();
+            if (container.width <= 0 || container.height <= 0) continue;
+            for (const el of showcase.querySelectorAll('button, input, select, textarea, a, [role="button"], [role="combobox"], [role="tab"]')) {
+              if (el.closest('[hidden]')) continue;
+              const css = getComputedStyle(el);
+              if (css.display === 'none' || css.visibility === 'hidden') continue;
+              const box = el.getBoundingClientRect();
+              if (box.width <= 0 || box.height <= 0) continue;
+              if (box.left < container.left - 1.5 || box.right > container.right + 1.5 || box.left < -1.5 || box.right > ${width} + 1.5) {
+                showcaseOverflow.push({
+                  showcase: showcase.dataset.dsShowcase,
+                  state: showcase.dataset.dsState,
+                  tag: el.tagName.toLowerCase(),
+                  text: (el.innerText || el.getAttribute('aria-label') || el.getAttribute('placeholder') || '').trim().slice(0, 40),
+                  left: Math.round(box.left), right: Math.round(box.right),
+                  containerLeft: Math.round(container.left), containerRight: Math.round(container.right),
+                });
+              }
+            }
+          }
           return {controls, previous:arrow('previous'), next:arrow('next'), foundation,
+            docScrollWidth: document.documentElement.scrollWidth, showcaseOverflow,
             catalogPadding: !button || (reference && buttonMetrics(button) === buttonMetrics(reference))};
         })()`});
         measurement = result.result?.value;
@@ -340,12 +378,20 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
         await delay(120);
       }
       pagination.push({theme, width, previous:measurement?.previous, next:measurement?.next});
-      for (const [role, label, direction] of [["previous","صفحه قبل",1],["next","صفحه بعد",-1]]) {
+      for (const [role, label, direction, edge] of [["previous","صفحه قبل",1,"right"],["next","صفحه بعد",-1,"left"]]) {
         const button = measurement?.[role];
-        if (!button || button.label !== label || button.direction !== direction || button.dir !== "rtl") failures.push(`RTL pagination ${role} label or arrow is incorrect at ${width}px`);
+        if (!button || button.label !== label || button.direction !== direction || button.edge !== edge || button.dir !== "rtl") failures.push(`RTL pagination ${role} label, arrow direction, or outer-edge placement is incorrect at ${width}px`);
       }
       const groups = measurement?.foundation ?? [];
-      overflow.push({theme, width, groups});
+      overflow.push({theme, width, docScrollWidth: measurement?.docScrollWidth, showcaseOverflow: measurement?.showcaseOverflow ?? [], groups});
+      if (width === 390 && measurement?.docScrollWidth > width + 1) {
+        failures.push(`Horizontal page overflow at 390px (${theme}): scrollWidth=${measurement.docScrollWidth} > ${width}`);
+      }
+      if (width === 390 && measurement?.showcaseOverflow?.length) {
+        for (const item of measurement.showcaseOverflow) {
+          failures.push(`Interactive control overflow at 390px (${theme}) in ${item.showcase}/${item.state}: <${item.tag}> "${item.text}" [${item.left}..${item.right}] outside [${item.containerLeft}..${item.containerRight}]`);
+        }
+      }
       if (groups.length < 4 || groups.some(group => group.scrollWidth > group.clientWidth || group.clipped || group.specimens.some(el => el.scrollWidth > el.clientWidth))) failures.push(`Foundation overflow or clipped label at ${width}px`);
       const spacing = groups.find(group => group.group === "spacing");
       if (!spacing || spacing.count !== 7 || !spacing.oneRow) failures.push(`Spacing scale must have seven items in one row at ${width}px`);

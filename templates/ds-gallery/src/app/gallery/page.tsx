@@ -118,8 +118,8 @@ export default function Gallery() {
             </div>)}
           </dl>
           {(identity.typographySpecimens as {label: string; sample: string}[]).map(({label,sample}) =>
-            <div key={label} data-ds-typography-specimen><h4>{label}</h4>
-              <p dir="auto" style={{font:"var("+values.body.token+")"}}>{sample}</p></div>)}
+            <div key={label} data-ds-typography-specimen className={styles.specimen}><h4>{label}</h4>
+              <p style={{font:"var("+values.body.token+")"}}><bdi dir="auto">{sample}</bdi></p></div>)}
           {identity.density && <p>تراکم {identity.density}</p>}
         </div>
         <div className={styles.card}><h3>فاصله، گوشه‌ها، سایه و شبکه</h3>
@@ -202,7 +202,14 @@ export default function Gallery() {
         {patterns.map(item=><ShowcaseFrame key={item.id} {...item} theme={(identity.itemThemes as Record<string,"light"|"dark">)[item.id] ?? item.theme} viewport={(identity.viewports as Record<string,"desktop"|"mobile">)[item.id] ?? item.viewport}/>)}
       </section>
       <section id="guidelines"><h2>{layers[4][1]}</h2>
-        {[...guidance, ...(identity.usageGuidelines as {title:string; do:string; avoid:string}[]).map(rule => [rule.title, rule.do, rule.avoid])].map(([title,doThis,avoid])=><div className={styles.card} key={title}>
+        {[...guidance, ...(identity.usageGuidelines as {title:string; do:string; avoid:string}[])
+          .filter(rule => {
+            const text = `${rule.title} ${rule.do} ${rule.avoid}`;
+            const duplicatesCore = guidance.some(([coreTitle]) => coreTitle === rule.title) ||
+              (/تکیه صرف بر رنگ|وابسته.*رنگ|فقط.*رنگ/.test(text) && !/قفل|ایمنی|اکیپ|میدانی|شب/.test(text));
+            return !duplicatesCore;
+          })
+          .map(rule => [rule.title, rule.do, rule.avoid])].map(([title,doThis,avoid])=><div className={styles.card} key={title}>
           <h3>{title}</h3><dl className={styles.guidance}><div data-guidance="do"><dt><svg aria-hidden viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"/></svg>باید</dt><dd>{doThis}</dd></div><div data-guidance="avoid"><dt><svg aria-hidden viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg>نباید</dt><dd>{avoid}</dd></div></dl>
         </div>)}
       </section>

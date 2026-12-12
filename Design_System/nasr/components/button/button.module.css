@@ -170,3 +170,13 @@
   cursor: not-allowed;
   opacity: var(--button-disabled-opacity);
 }
+
+:global([data-theme="dark"]) .button:disabled {
+  opacity: 0.72;
+}
+
+:global([data-theme="dark"]) .button[data-appearance="filled"]:disabled {
+  background: var(--ds-color-background-surface-3);
+  color: var(--ds-color-text-on-surface-secondary);
+  opacity: 1;
+}

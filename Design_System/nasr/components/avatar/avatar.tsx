@@ -71,6 +71,7 @@ export function Avatar(props: AvatarProps) {
   if (props.appearance === "image") {
     face = (
       // Native img: Avatar is a design-system primitive, not a page image.
+      // eslint-disable-next-line @next/next/no-img-element
       <img className={styles.photo} src={props.src} alt={props.alt ?? ""} />
     );
   } else if (props.appearance === "letter") {

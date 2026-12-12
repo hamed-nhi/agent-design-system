@@ -14,6 +14,8 @@
   flex-direction: column;
   gap: var(--ds-spacing-3);
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .root[data-screen="mobile"] {
@@ -30,6 +32,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ds-spacing-1);
+  min-width: 0;
 }
 
 .root[data-label-position="over"] .fieldWrap {
