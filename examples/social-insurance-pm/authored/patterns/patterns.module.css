@@ -91,7 +91,8 @@
 }
 .formGrid > [data-multiline-field] {grid-column:1 / -1}
 .formAction {justify-self:end}
-.privateNote {--ds-color-text-on-surface-tertiary:var(--ds-color-warning-900);display:flex;align-items:start;gap:var(--ds-spacing-4);padding:var(--ds-spacing-7);border:1px solid var(--ds-color-outline-2);border-radius:var(--ds-radius-2);background:var(--ds-color-warning-100)}
+.privateNote {--ds-color-text-on-surface-tertiary:var(--ds-color-warning-900);display:grid;gap:var(--ds-spacing-3);padding:var(--ds-spacing-7);border:1px solid var(--ds-color-outline-2);border-radius:var(--ds-radius-2);background:var(--ds-color-warning-100);min-inline-size:0}
+.privateHeader {display:flex;align-items:center;gap:var(--ds-spacing-3);font-weight:var(--ds-font-weight-bold);color:var(--ds-color-warning-900)}
 
 .documentCard {
   padding: var(--ds-spacing-7);

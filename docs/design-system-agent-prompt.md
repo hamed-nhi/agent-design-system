@@ -88,6 +88,11 @@ Once the PM responds to Step A:
   - In responsive flex toolbars that switch to `flex-direction: column` on mobile, reset child `flex` to `0 0 auto` (never leave a horizontal `flex-basis` such as `28rem` active in column direction, which creates a huge dead vertical gap), set search inputs to `flex: 1 1 0; width: auto; min-width: 0; max-width: 100%`, and stack filter dropdowns at `width: 100%`.
   - Set `viewport: "mobile"` on mobile-first plan items so `<ShowcaseFrame>` previews them at `390px` on desktop/tablet while rendering full-width without nested bezels on real mobile viewports (`< 640px`).
 - **Accessibility & Contrast:** Give action-required, warning, error, and dark-theme disabled states legible contrast and non-color indicators. Ensure `0 errors / 0 warnings` in ESLint and zero `axe-core` WCAG 2.1 AA violations across all active themes and viewports (`1440px`, `1024px`, `390px`).
+- **Dark-Theme Outline & Visual Polish Rules:**
+  - Always ensure `--ds-color-outline-0`, `--ds-color-outline-1`, `--ds-color-outline-2`, and `--ds-color-outline-3` resolve to subtle dark-surface values in dark mode (never leaving light-mode `#f3f4f6`/`#e5e7eb` dividers active on dark surfaces). Active tab indicators must always be visually stronger than inactive tabs.
+  - Wrap every authored composite pattern's content in a `grid` or `flex` container with explicit token `gap` (e.g., `var(--ds-spacing-5)`) and reset default margins on headings and lists (`margin: 0`).
+  - Place internal/private note headers (icon + explicit audience label) in a horizontal row **stacked above** the full-width `TextField`, never in a side column that shrinks the textarea and creates dead vertical space.
+  - Ensure plain `Card` containers (`appearance="plain"`) use fluid `width: 100%; height: auto;` without decorative media banners cutting across content.
 
 ---
 

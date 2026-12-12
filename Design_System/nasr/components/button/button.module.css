@@ -128,7 +128,7 @@
 
 .button[data-appearance="outlined"] {
   background: transparent;
-  box-shadow: inset 0 0 0 var(--button-border-width) var(--ds-color-outline-0);
+  box-shadow: inset 0 0 0 var(--button-border-width) var(--ds-color-outline-2);
   color: var(--ds-color-text-primary);
 }
 

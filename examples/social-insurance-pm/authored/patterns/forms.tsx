@@ -152,8 +152,11 @@ export function DualNoteComposer({ options, labels, primaryRequired, validate, r
       <TextField multiline label={labels.primary} labelPosition="above" required={primaryRequired?.(draft.option)}
         value={draft.primaryNote} onChange={(event) => update("primaryNote", event.target.value)} error={errors?.primaryNote} />
       <div className={styles.privateNote}>
-        <svg className={styles.privateIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
-        <TextField multiline label={labels.secondary} labelPosition="above" description={labels.secondaryHint}
+        <div className={styles.privateHeader}>
+          <svg className={styles.privateIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+          <span>{labels.secondary}</span>
+        </div>
+        <TextField multiline aria-label={labels.secondary} description={labels.secondaryHint}
           value={draft.secondaryNote} onChange={(event) => update("secondaryNote", event.target.value)} error={errors?.secondaryNote} />
       </div>
       <div className={styles.formAction}><Button type="submit">{labels.preview}</Button></div>

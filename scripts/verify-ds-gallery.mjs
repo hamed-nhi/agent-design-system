@@ -369,8 +369,45 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
               }
             }
           }
+          const darkOutlines = {};
+          if (${JSON.stringify(theme)} === 'dark') {
+            const darkRoot = document.querySelector('[data-theme="dark"]') || document.documentElement;
+            const probe = document.createElement('span');
+            darkRoot.appendChild(probe);
+            for (const token of ['--ds-color-outline-0', '--ds-color-outline-1']) {
+              probe.style.color = 'var(' + token + ')';
+              darkOutlines[token] = getComputedStyle(probe).color;
+            }
+            probe.remove();
+          }
+          const tabStates = [...document.querySelectorAll('#primitives [role="tablist"] button, #primitives [role="tablist"] a')].map(tab => {
+            const inner = tab.firstElementChild || tab;
+            return {
+              selected: tab.getAttribute('data-selected') === 'true' || tab.getAttribute('aria-selected') === 'true' || tab.getAttribute('aria-pressed') === 'true',
+              borderBottomColor: getComputedStyle(inner).borderBottomColor,
+              text: (tab.innerText || '').trim(),
+            };
+          });
+          const mobileIds = ${JSON.stringify(plan.items.filter(item => item.viewport === "mobile").map(item => item.id))};
+          const mobileCardChecks = mobileIds.flatMap(id => {
+            const frame = document.querySelector('[data-ds-showcase="' + id + '"][data-ds-state="default"] [data-ds-state-content]');
+            if (!frame) return [];
+            const fc = getComputedStyle(frame);
+            const innerWidth = frame.getBoundingClientRect().width - parseFloat(fc.paddingLeft) - parseFloat(fc.paddingRight) - parseFloat(fc.borderLeftWidth) - parseFloat(fc.borderRightWidth);
+            return [...frame.children].filter(child => !child.innerText?.includes('نمای موبایل · ۳۹۰px')).map(child => {
+              const cc = getComputedStyle(child);
+              if (cc.display === 'none' || cc.visibility === 'hidden') return null;
+              return { id, width: Math.round(child.getBoundingClientRect().width), innerWidth: Math.round(innerWidth), tag: child.tagName.toLowerCase() };
+            }).filter(Boolean);
+          });
+          const activeNav = document.querySelector('aside a[aria-current]');
+          const activeNavStyle = activeNav ? {
+            borderRadius: getComputedStyle(activeNav).borderRadius,
+            textDecorationLine: getComputedStyle(activeNav).textDecorationLine,
+          } : null;
           return {controls, previous:arrow('previous'), next:arrow('next'), foundation,
             docScrollWidth: document.documentElement.scrollWidth, showcaseOverflow,
+            darkOutlines, tabStates, mobileCardChecks, activeNavStyle,
             catalogPadding: !button || (reference && buttonMetrics(button) === buttonMetrics(reference))};
         })()`});
         measurement = result.result?.value;
@@ -391,6 +428,44 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
         for (const item of measurement.showcaseOverflow) {
           failures.push(`Interactive control overflow at 390px (${theme}) in ${item.showcase}/${item.state}: <${item.tag}> "${item.text}" [${item.left}..${item.right}] outside [${item.containerLeft}..${item.containerRight}]`);
         }
+      }
+      if (theme === "dark" && measurement?.darkOutlines) {
+        const parseRgbLuminance = (color) => {
+          const m = color?.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if (!m) return null;
+          const [r, g, b] = m.slice(1, 4).map(v => {
+            const c = Number(v) / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        for (const [token, value] of Object.entries(measurement.darkOutlines)) {
+          const lum = parseRgbLuminance(value);
+          if (lum !== null && lum >= 0.55) {
+            failures.push(`Dark theme ${token} is too bright (${value}, luminance=${lum.toFixed(2)} >= 0.55) at ${width}px`);
+          }
+        }
+      }
+      if (measurement?.tabStates?.length) {
+        const isTransparent = (color) => !color || color === "transparent" || /rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)/.test(color);
+        const selectedTabs = measurement.tabStates.filter(t => t.selected);
+        const inactiveTabs = measurement.tabStates.filter(t => !t.selected);
+        if (selectedTabs.some(t => isTransparent(t.borderBottomColor))) {
+          failures.push(`Active tab indicator is transparent at ${width}px (${theme})`);
+        }
+        if (inactiveTabs.some(t => !isTransparent(t.borderBottomColor))) {
+          failures.push(`Inactive tab shows a non-transparent bottom border at ${width}px (${theme})`);
+        }
+      }
+      if (measurement?.mobileCardChecks?.length) {
+        for (const item of measurement.mobileCardChecks) {
+          if (item.width < item.innerWidth - 24) {
+            failures.push(`Mobile preview child is narrower than container in ${item.id} at ${width}px (${theme}): <${item.tag}> width=${item.width} < ${item.innerWidth - 24}`);
+          }
+        }
+      }
+      if (measurement?.activeNavStyle && (measurement.activeNavStyle.borderRadius !== "0px" || measurement.activeNavStyle.textDecorationLine !== "none")) {
+        failures.push(`Sidebar active link must have borderRadius 0px and no text-decoration at ${width}px (${theme}): got radius=${measurement.activeNavStyle.borderRadius}, decoration=${measurement.activeNavStyle.textDecorationLine}`);
       }
       if (groups.length < 4 || groups.some(group => group.scrollWidth > group.clientWidth || group.clipped || group.specimens.some(el => el.scrollWidth > el.clientWidth))) failures.push(`Foundation overflow or clipped label at ${width}px`);
       const spacing = groups.find(group => group.group === "spacing");

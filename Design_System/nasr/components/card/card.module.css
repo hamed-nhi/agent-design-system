@@ -5,16 +5,21 @@
   flex-direction: column;
   overflow: clip;
   padding: var(--ds-spacing-3);
-  border: 1px solid var(--ds-color-outline-0);
+  border: 1px solid var(--ds-color-outline-1);
   border-radius: var(--ds-radius-2);
   background: var(--ds-color-background-main);
+}
+
+.root[data-appearance="plain"] {
+  width: 100%;
+  height: auto;
 }
 
 .root[data-appearance="media"][data-orientation="vertical"] {
   padding-block-end: var(--ds-spacing-7);
 }
 
-.root::before {
+.root[data-appearance="media"]::before {
   content: "";
   position: absolute;
   inset-block-start: -1px;
@@ -24,11 +29,11 @@
   background: var(--ds-color-layer-primary-4);
 }
 
-.root[data-orientation="vertical"]::before {
+.root[data-appearance="media"][data-orientation="vertical"]::before {
   height: 114px;
 }
 
-.root[data-orientation="horizontal"]::before {
+.root[data-appearance="media"][data-orientation="horizontal"]::before {
   height: 60px;
 }
 
@@ -36,30 +41,22 @@
   background: var(--ds-color-layer-primary-4);
 }
 
-.root[data-orientation="vertical"][data-screen="desktop"] {
+.root[data-appearance="media"][data-orientation="vertical"][data-screen="desktop"] {
   width: 274px;
   height: 304px;
 }
 
-.root[data-orientation="vertical"][data-screen="mobile"] {
+.root[data-appearance="media"][data-orientation="vertical"][data-screen="mobile"] {
   width: 236px;
   height: 263px;
 }
 
-.root[data-orientation="horizontal"][data-screen="desktop"] {
+.root[data-appearance="media"][data-orientation="horizontal"][data-screen="desktop"] {
   width: 467px;
 }
 
-.root[data-appearance="plain"][data-orientation="horizontal"][data-screen="desktop"] {
-  height: 111px;
-}
-
-.root[data-orientation="horizontal"][data-screen="mobile"] {
+.root[data-appearance="media"][data-orientation="horizontal"][data-screen="mobile"] {
   width: 380px;
-}
-
-.root[data-appearance="plain"][data-orientation="horizontal"][data-screen="mobile"] {
-  height: 111px;
 }
 
 .body {
@@ -198,8 +195,8 @@
   z-index: 1;
   display: flex;
   flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
   min-height: 0;
   width: 100%;
   text-align: start;

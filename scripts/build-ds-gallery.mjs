@@ -80,6 +80,18 @@ try {
   const foundationValues = Object.fromEntries(Object.entries(foundation).map(([role, token]) => [role, {token, value: resolve(token)}]));
   const darkTokens = new Map(tokens);
   for (const override of plan.darkThemeOverrides ?? []) darkTokens.set(override.token, override.value);
+  if (plan.darkThemeOverrides?.length) {
+    const explicitDark = new Set(plan.darkThemeOverrides.map(({ token }) => token));
+    if (!explicitDark.has("--ds-color-outline-0") && darkTokens.has("--ds-color-background-surface-2")) {
+      darkTokens.set("--ds-color-outline-0", "var(--ds-color-background-surface-2)");
+    }
+    if (!explicitDark.has("--ds-color-outline-1") && darkTokens.has("--ds-color-background-surface-3")) {
+      darkTokens.set("--ds-color-outline-1", "var(--ds-color-background-surface-3)");
+    }
+    if (!explicitDark.has("--ds-color-outline-3") && darkTokens.has("--ds-color-outline-2")) {
+      darkTokens.set("--ds-color-outline-3", "var(--ds-color-outline-2)");
+    }
+  }
   const darkResolve = token => resolveWith(darkTokens, token);
   const darkValues = Object.fromEntries(Object.entries(foundation).map(([role, token]) => [role, {token, value: darkResolve(token)}]));
   const foundationScales = Object.fromEntries(
