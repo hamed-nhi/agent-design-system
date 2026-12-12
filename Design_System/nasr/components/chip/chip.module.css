@@ -1,0 +1,150 @@
+.chip {
+  /* Same 8px corner as Button. */
+  --chip-radius: var(--ds-radius-2);
+  /* No local stroke-width foundation; Chip outline uses 1px. */
+  --chip-border-width: 1px;
+  /* LayerOpacity/opacity-40 resolves to 40 on the Chip disabled variant. */
+  --chip-disabled-opacity: 0.4;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-spacing-1);
+  margin: 0;
+  padding-block: var(--chip-pad-block);
+  padding-inline: var(--chip-pad-text);
+  border-radius: var(--chip-radius);
+  border-style: solid;
+  border-width: var(--chip-border-width);
+  font: inherit;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  overflow: hidden;
+}
+
+.chip[data-start="true"][data-end="false"] {
+  padding-inline-start: var(--chip-pad-icon);
+  padding-inline-end: var(--chip-pad-text);
+}
+
+.chip[data-start="false"][data-end="true"] {
+  padding-inline-start: var(--chip-pad-text);
+  padding-inline-end: var(--chip-pad-icon);
+}
+
+.chip[data-start="true"][data-end="true"] {
+  padding-inline: var(--chip-pad-icon);
+}
+
+.chip[data-size="small"] {
+  --chip-pad-text: var(--ds-spacing-5);
+  --chip-pad-icon: var(--ds-spacing-3);
+  --chip-pad-block: var(--ds-spacing-2);
+  --chip-icon-size: var(--ds-size-icon-1);
+}
+
+.chip[data-size="small"][data-screen="desktop"] {
+  font: var(--ds-type-desktop-body-small-medium);
+}
+
+.chip[data-size="small"][data-screen="mobile"] {
+  font: var(--ds-type-mobile-body-small-medium);
+}
+
+.chip[data-size="medium"][data-screen="desktop"] {
+  --chip-pad-text: var(--ds-spacing-7);
+  --chip-pad-icon: var(--ds-spacing-5);
+  --chip-pad-block: var(--ds-spacing-4);
+  --chip-icon-size: var(--ds-size-icon-2);
+  font: var(--ds-type-desktop-body-medium-medium);
+}
+
+.chip[data-size="medium"][data-screen="mobile"] {
+  --chip-pad-text: var(--ds-spacing-7);
+  --chip-pad-icon: var(--ds-spacing-5);
+  --chip-pad-block: var(--ds-spacing-3);
+  --chip-icon-size: var(--ds-size-icon-1);
+  font: var(--ds-type-mobile-body-medium-medium);
+}
+
+.chip[data-size="large"][data-screen="desktop"] {
+  --chip-pad-text: var(--ds-spacing-11);
+  --chip-pad-icon: var(--ds-spacing-9);
+  --chip-pad-block: var(--ds-spacing-5);
+  --chip-icon-size: var(--ds-size-icon-2);
+  font: var(--ds-type-desktop-body-large-medium);
+}
+
+.chip[data-size="large"][data-screen="mobile"] {
+  --chip-pad-text: var(--ds-spacing-9);
+  --chip-pad-icon: var(--ds-spacing-8);
+  --chip-pad-block: var(--ds-spacing-4);
+  --chip-icon-size: var(--ds-size-icon-2);
+  font: var(--ds-type-mobile-body-large-medium);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--chip-icon-size);
+  height: var(--chip-icon-size);
+  color: inherit;
+}
+
+.icon > * {
+  width: 100%;
+  height: 100%;
+}
+
+.chip[data-appearance="tonal"] {
+  background: var(--ds-color-layer-neutral-4);
+  border-color: transparent;
+  color: var(--ds-color-text-on-surface-secondary);
+}
+
+.chip[data-appearance="tonal"]:hover:not(:disabled):not([data-selected="true"]) {
+  background: var(--ds-color-layer-neutral-8);
+}
+
+.chip[data-appearance="tonal"]:active:not(:disabled):not([data-selected="true"]) {
+  background: var(--ds-color-layer-neutral-12);
+}
+
+.chip[data-appearance="tonal"][data-selected="true"] {
+  background: var(--ds-color-text-on-surface);
+  border-color: transparent;
+  color: var(--ds-color-text-on-inverse);
+}
+
+.chip[data-appearance="outline"] {
+  background: transparent;
+  border-color: var(--ds-color-outline-1);
+  color: var(--ds-color-text-on-surface-secondary);
+}
+
+.chip[data-appearance="outline"]:hover:not(:disabled):not([data-selected="true"]) {
+  background: var(--ds-color-layer-neutral-8);
+  border-color: transparent;
+}
+
+.chip[data-appearance="outline"]:active:not(:disabled):not([data-selected="true"]) {
+  background: var(--ds-color-layer-neutral-12);
+  border-color: transparent;
+}
+
+.chip[data-appearance="outline"][data-selected="true"] {
+  background: transparent;
+  border-color: var(--ds-color-text-on-surface);
+  color: var(--ds-color-text-on-surface);
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+  opacity: var(--chip-disabled-opacity);
+}

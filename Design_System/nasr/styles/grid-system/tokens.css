@@ -1,0 +1,31 @@
+/**
+ * Mojavez grid tokens from local Desktop Grid Styles.
+ *
+ * Column pattern, STRETCH alignment, gutter 24.
+ * Offset is stored as margin-inline (logical) rather than left/right.
+ * Desktop/level2 is 5 columns in the local style; that value is kept.
+ *
+ * Mobile grid exists only as board documentation (frame 2078:77626) and is
+ * not a runtime token. See docs/design-system/foundations.md.
+ */
+:root {
+  --ds-breakpoint-desktop: 768px;
+  --ds-elevation-flat: none;
+  --ds-elevation-raised: 0 2px 6px var(--ds-color-layer-neutral-12);
+  --ds-elevation-overlay: 0 8px 24px var(--ds-color-layer-neutral-12);
+  --ds-grid-desktop-0-columns: 12;
+  --ds-grid-desktop-0-gutter: 24px;
+  --ds-grid-desktop-0-margin-inline: 64px;
+
+  --ds-grid-desktop-1-columns: 12;
+  --ds-grid-desktop-1-gutter: 24px;
+  --ds-grid-desktop-1-margin-inline: 128px;
+
+  --ds-grid-desktop-2-columns: 5;
+  --ds-grid-desktop-2-gutter: 24px;
+  --ds-grid-desktop-2-margin-inline: 256px;
+
+  --ds-grid-desktop-3-columns: 12;
+  --ds-grid-desktop-3-gutter: 24px;
+  --ds-grid-desktop-3-margin-inline: 384px;
+}

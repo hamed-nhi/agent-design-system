@@ -1,0 +1,44 @@
+/**
+ * Mojavez semantic color tokens.
+ *
+ * Source: local collection VariableCollectionId:2078:50808, aliases resolved
+ * on Color board frame 2078:51441. Components consume these tokens, not
+ * primitive steps, wherever a semantic variable exists.
+ *
+ * Figma typo Text/peimary is mapped to --ds-color-text-primary.
+ */
+:root {
+  --ds-color-text-on-surface: var(--ds-color-neutral-900);
+  --ds-color-text-on-surface-secondary: var(--ds-color-neutral-800);
+  --ds-color-text-on-surface-tertiary: var(--ds-color-neutral-500);
+  --ds-color-text-primary: var(--ds-color-primary-700);
+  --ds-color-text-on-inverse: var(--ds-color-neutral-50);
+  --ds-color-text-on-primary: var(--ds-color-neutral-0);
+
+  --ds-color-background-main: var(--ds-color-neutral-0);
+  --ds-color-background-surface-1: var(--ds-color-neutral-50);
+  --ds-color-background-surface-2: var(--ds-color-neutral-100);
+  --ds-color-background-surface-3: var(--ds-color-neutral-200);
+  --ds-color-background-surface-4: var(--ds-color-neutral-300);
+  --ds-color-background-surface-5: var(--ds-color-neutral-400);
+  --ds-color-background-inverse: var(--ds-color-neutral-800);
+  --ds-color-background-primary: var(--ds-color-primary-500);
+
+  --ds-color-outline-0: var(--ds-color-neutral-100);
+  --ds-color-outline-1: var(--ds-color-neutral-200);
+  --ds-color-outline-2: var(--ds-color-neutral-300);
+  --ds-color-outline-3: var(--ds-color-neutral-400);
+  --ds-color-outline-primary: var(--ds-color-primary-500);
+
+  --ds-color-layer-primary-4: color-mix(in srgb, var(--ds-color-primary-500) 4%, transparent);
+  --ds-color-layer-primary-8: color-mix(in srgb, var(--ds-color-primary-500) 8%, transparent);
+  --ds-color-layer-primary-12: color-mix(in srgb, var(--ds-color-primary-500) 12%, transparent);
+  --ds-color-layer-primary-40: color-mix(in srgb, var(--ds-color-primary-500) 40%, transparent);
+
+  --ds-color-layer-neutral-4: color-mix(in srgb, var(--ds-color-neutral-900) 4%, transparent);
+  --ds-color-layer-neutral-8: color-mix(in srgb, var(--ds-color-neutral-900) 8%, transparent);
+  --ds-color-layer-neutral-12: color-mix(in srgb, var(--ds-color-neutral-900) 12%, transparent);
+  --ds-color-layer-neutral-40: color-mix(in srgb, var(--ds-color-neutral-900) 40%, transparent);
+
+  --ds-color-layer-main-8: color-mix(in srgb, var(--ds-color-neutral-0) 8%, transparent);
+}

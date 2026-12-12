@@ -1,0 +1,129 @@
+.iconButton {
+  /* Hit and surface sizes are component-specific. They numerically match
+     --ds-size-icon-4/5/6/7 from the Sizes board but those tokens name glyphs,
+     not control hit areas, so they are not reused here. */
+  --icon-button-disabled-opacity: 0.4;
+  --icon-button-border-width: 1px;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-button-hit);
+  height: var(--icon-button-hit);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.iconButton[data-size="small"][data-screen="desktop"] {
+  --icon-button-hit: 40px;
+  --icon-button-surface: 36px;
+  --icon-button-icon-size: var(--ds-size-icon-2);
+}
+
+.iconButton[data-size="small"][data-screen="mobile"] {
+  --icon-button-hit: 32px;
+  --icon-button-surface: 32px;
+  --icon-button-icon-size: var(--ds-size-icon-1);
+}
+
+.iconButton[data-size="medium"][data-screen="desktop"] {
+  --icon-button-hit: 48px;
+  --icon-button-surface: 48px;
+  --icon-button-icon-size: var(--ds-size-icon-2);
+}
+
+.iconButton[data-size="medium"][data-screen="mobile"] {
+  --icon-button-hit: 40px;
+  --icon-button-surface: 40px;
+  --icon-button-icon-size: var(--ds-size-icon-2);
+}
+
+.surface {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-button-surface);
+  height: var(--icon-button-surface);
+  border: none;
+  border-radius: var(--ds-radius-2);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-button-icon-size);
+  height: var(--icon-button-icon-size);
+  color: inherit;
+}
+
+.icon > * {
+  width: 100%;
+  height: 100%;
+}
+
+.iconButton[data-appearance="filled"] {
+  color: var(--ds-color-text-on-primary);
+}
+
+.iconButton[data-appearance="filled"] .surface {
+  background: var(--ds-color-background-primary);
+}
+
+.iconButton[data-screen="desktop"][data-appearance="filled"]:hover:not(:disabled) .surface {
+  background: var(--ds-color-primary-600);
+}
+
+.iconButton[data-appearance="filled"]:active:not(:disabled) .surface {
+  background: var(--ds-color-primary-700);
+}
+
+.iconButton[data-appearance="outlined"] {
+  color: var(--ds-color-text-on-surface);
+}
+
+.iconButton[data-appearance="outlined"] .surface {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--icon-button-border-width) var(--ds-color-outline-0);
+}
+
+.iconButton[data-screen="desktop"][data-appearance="outlined"]:hover:not(:disabled) .surface {
+  background: var(--ds-color-layer-primary-8);
+  box-shadow: none;
+}
+
+.iconButton[data-appearance="outlined"]:active:not(:disabled) .surface {
+  background: var(--ds-color-layer-primary-12);
+  box-shadow: none;
+}
+
+.iconButton[data-appearance="text"] {
+  color: var(--ds-color-text-on-surface);
+}
+
+.iconButton[data-appearance="text"] .surface {
+  background: transparent;
+}
+
+.iconButton[data-screen="desktop"][data-appearance="text"]:hover:not(:disabled) .surface {
+  background: var(--ds-color-layer-primary-8);
+}
+
+.iconButton[data-appearance="text"]:active:not(:disabled) .surface {
+  background: var(--ds-color-layer-primary-12);
+}
+
+.iconButton:disabled {
+  cursor: not-allowed;
+  opacity: var(--icon-button-disabled-opacity);
+}

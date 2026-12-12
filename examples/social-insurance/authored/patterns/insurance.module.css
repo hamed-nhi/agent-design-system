@@ -1,0 +1,100 @@
+.stack,
+.checklist {
+  display: grid;
+  gap: var(--ds-spacing-7);
+  min-inline-size: 0;
+}
+
+.toolbar,
+.inline,
+.filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-5);
+}
+
+.toolbar,
+.feedback {
+  padding: var(--ds-spacing-7);
+  background: var(--ds-color-background-surface-1);
+  border-radius: var(--ds-radius-2);
+}
+
+.filter select {
+  padding: var(--ds-spacing-3) var(--ds-spacing-5);
+  border: 1px solid var(--ds-color-outline-2);
+  border-radius: var(--ds-radius-2);
+  background: var(--ds-color-background-main);
+  color: var(--ds-color-text-on-surface);
+  font: inherit;
+}
+
+.table {
+  overflow: auto;
+  border: 1px solid var(--ds-color-outline-2);
+  border-radius: var(--ds-radius-2);
+}
+
+.filter select:focus-visible,
+.table:focus-visible,
+.timeline summary:focus-visible {
+  outline: 2px solid var(--ds-color-outline-primary);
+  outline-offset: 2px;
+}
+
+.timeline {
+  display: grid;
+  gap: var(--ds-spacing-4);
+  margin: 0;
+  padding-inline-start: var(--ds-spacing-11);
+}
+
+.timeline li {
+  padding: var(--ds-spacing-4) var(--ds-spacing-7);
+  border-inline-start: 2px solid var(--ds-color-outline-2);
+}
+
+.timeline li[aria-current="step"] {
+  border-color: var(--ds-color-outline-primary);
+  background: var(--ds-color-layer-primary-4);
+}
+
+.timeline summary {
+  cursor: pointer;
+  padding-block: var(--ds-spacing-4);
+}
+
+.details {
+  margin-block-start: var(--ds-spacing-5);
+}
+
+.note {
+  display: block;
+  color: var(--ds-color-text-on-surface-secondary);
+}
+
+.checklist {
+  margin: 0;
+  padding: var(--ds-spacing-7);
+  border: 1px solid var(--ds-color-outline-2);
+  border-radius: var(--ds-radius-2);
+}
+
+.documents {
+  display: grid;
+  gap: var(--ds-spacing-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.document {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-spacing-5);
+  padding-block: var(--ds-spacing-5);
+  border-block-end: 1px solid var(--ds-color-outline-2);
+  cursor: pointer;
+}

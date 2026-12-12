@@ -1,0 +1,195 @@
+.root {
+  --slider-empty: #d9d9d9;
+  --slider-thumb-size: 16px;
+  --slider-thumb-stroke: 3px;
+  --slider-thumb-stroke-hover: 2px;
+  --slider-thumb-stroke-pressed: 5px;
+  --slider-track-height: 6px;
+  --slider-bubble-radius: 4px;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-5);
+  width: 100%;
+  padding: var(--ds-spacing-3);
+}
+
+.root[data-screen="mobile"] {
+  --slider-thumb-size: 12px;
+  --slider-thumb-stroke: 2px;
+  --slider-thumb-stroke-hover: 1px;
+  --slider-thumb-stroke-pressed: 3px;
+  --slider-track-height: 4px;
+}
+
+.root[data-disabled="true"] {
+  opacity: 0.4;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  direction: rtl;
+}
+
+.root[data-screen="desktop"] .header {
+  justify-content: flex-start;
+}
+
+.root[data-screen="mobile"] .header {
+  justify-content: space-between;
+}
+
+.label {
+  color: var(--ds-color-text-on-surface-secondary);
+}
+
+.root[data-screen="desktop"] .label {
+  font: var(--ds-type-desktop-label-medium-medium);
+}
+
+.root[data-screen="mobile"] .label {
+  font: var(--ds-type-mobile-label-medium-medium);
+}
+
+.headerValue {
+  color: var(--ds-color-text-on-surface-tertiary);
+  font: var(--ds-type-mobile-label-small);
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-spacing-5);
+  width: 100%;
+  direction: rtl;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-icon-1);
+  height: var(--ds-size-icon-1);
+  color: var(--ds-color-text-on-surface);
+}
+
+.icon > * {
+  width: 100%;
+  height: 100%;
+}
+
+.trackWrap {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--slider-thumb-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background: linear-gradient(
+    to left,
+    var(--ds-color-background-primary) 0,
+    var(--ds-color-background-primary) var(--slider-progress, 0%),
+    var(--slider-empty) var(--slider-progress, 0%),
+    var(--slider-empty) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% var(--slider-track-height);
+  cursor: pointer;
+  appearance: none;
+  direction: rtl;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input::-webkit-slider-runnable-track {
+  height: var(--slider-track-height);
+  background: transparent;
+  border: none;
+}
+
+.input::-webkit-slider-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  margin-block: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
+  border: var(--slider-thumb-stroke) solid var(--ds-color-background-main);
+  border-radius: 50%;
+  background: var(--ds-color-background-primary);
+  box-sizing: border-box;
+  appearance: none;
+}
+
+.input::-moz-range-track {
+  height: var(--slider-track-height);
+  background: transparent;
+  border: none;
+}
+
+.input::-moz-range-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border: var(--slider-thumb-stroke) solid var(--ds-color-background-main);
+  border-radius: 50%;
+  background: var(--ds-color-background-primary);
+  box-sizing: border-box;
+}
+
+.input:hover:not(:disabled)::-webkit-slider-thumb {
+  border-width: var(--slider-thumb-stroke-hover);
+}
+
+.input:hover:not(:disabled)::-moz-range-thumb {
+  border-width: var(--slider-thumb-stroke-hover);
+}
+
+.input:active:not(:disabled)::-webkit-slider-thumb {
+  border-width: var(--slider-thumb-stroke-pressed);
+}
+
+.input:active:not(:disabled)::-moz-range-thumb {
+  border-width: var(--slider-thumb-stroke-pressed);
+}
+
+.bubble {
+  box-sizing: border-box;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--ds-spacing-0);
+  padding-inline: var(--ds-spacing-3);
+  border-radius: var(--slider-bubble-radius);
+  background: var(--ds-color-background-inverse);
+  color: var(--ds-color-text-on-inverse);
+  font: var(--ds-type-desktop-label-small);
+  white-space: nowrap;
+  pointer-events: none;
+  position: absolute;
+  right: var(--slider-progress, 0%);
+  bottom: calc(100% + var(--ds-spacing-2));
+  transform: translateX(50%);
+}
+
+.root[data-screen="mobile"] .bubble {
+  font: var(--ds-type-mobile-label-medium-medium);
+}
+
+.trackWrap:has(.input:active:not(:disabled)) .bubble {
+  display: flex;
+}

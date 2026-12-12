@@ -1,0 +1,30 @@
+/**
+ * Mojavez spacing scale used by local components.
+ *
+ * Source: VariableCollectionId:2078:50811 Spacing/level* (and Spacing/zero).
+ * The Tailwind-like Spacing board scale (Spacing/1, Spacing/0_5, … in
+ * VariableCollectionId:2078:51024) is intentionally excluded.
+ *
+ * There is no Spacing/level16 in the component collection.
+ */
+:root {
+  --ds-spacing-zero: 0px;
+  --ds-spacing-0: 2px;
+  --ds-spacing-1: 4px;
+  --ds-spacing-2: 6px;
+  --ds-spacing-3: 8px;
+  --ds-spacing-4: 10px;
+  --ds-spacing-5: 12px;
+  --ds-spacing-6: 14px;
+  --ds-spacing-7: 16px;
+  --ds-spacing-8: 20px;
+  --ds-spacing-9: 24px;
+  --ds-spacing-10: 28px;
+  --ds-spacing-11: 32px;
+  --ds-spacing-12: 36px;
+  --ds-spacing-13: 40px;
+  --ds-spacing-14: 44px;
+  --ds-spacing-15: 48px;
+  --ds-spacing-17: 64px;
+  --ds-spacing-29: 256px;
+}

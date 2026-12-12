@@ -1,0 +1,27 @@
+{
+  "primary": "--ds-color-background-primary",
+  "accent": "--ds-color-primary-600",
+  "surface": "--ds-color-background-main",
+  "border": "--ds-color-outline-2",
+  "neutral": "--ds-color-background-surface-2",
+  "info": "--ds-color-primary-100",
+  "success": "--ds-color-success-100",
+  "warning": "--ds-color-warning-100",
+  "danger": "--ds-color-error-100",
+  "heading": "--ds-type-desktop-header-medium",
+  "body": "--ds-type-desktop-body-medium",
+  "caption": "--ds-type-desktop-label-small",
+  "spacing": "--ds-spacing-6",
+  "foreground": "--ds-color-text-on-surface",
+  "secondaryText": "--ds-color-text-on-surface-secondary",
+  "strongSuccess": "--ds-color-success-700",
+  "strongWarning": "--ds-color-warning-700",
+  "warningText": "--ds-color-warning-900",
+  "strongDanger": "--ds-color-error-700",
+  "scales": {
+    "spacing": ["--ds-spacing-1", "--ds-spacing-3", "--ds-spacing-5", "--ds-spacing-7", "--ds-spacing-8", "--ds-spacing-9", "--ds-spacing-11"],
+    "radius": ["--ds-radius-0", "--ds-radius-2", "--ds-radius-full"],
+    "elevation": ["--ds-elevation-flat", "--ds-elevation-raised", "--ds-elevation-overlay"],
+    "grid": ["--ds-grid-desktop-0-columns", "--ds-grid-desktop-0-gutter", "--ds-grid-desktop-0-margin-inline", "--ds-breakpoint-desktop"]
+  }
+}

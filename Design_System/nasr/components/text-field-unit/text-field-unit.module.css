@@ -1,0 +1,80 @@
+.root {
+  width: 100%;
+}
+
+/*
+ * The value side starts from zero and takes the remaining width, so the unit
+ * trigger always keeps its natural size. Long unit names use `shortLabel`.
+ */
+.root span:has(> input) {
+  flex: 1 1 0;
+  min-width: 4ch;
+}
+
+/* The unit trigger is separated from the value by a divider, like a segment of the box. */
+.unit {
+  position: relative;
+  padding-inline-start: var(--ds-spacing-5);
+  border-inline-start: 1px solid var(--ds-color-outline-1);
+}
+
+/* The list opens under the unit, growing back over the field instead of past its edge. */
+.unit > :last-child {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: 220px;
+}
+
+.trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+  min-height: 32px;
+  /* Pulled into the box padding so the field keeps the 53px height of a plain TextField. */
+  margin-block: calc(-1 * var(--ds-spacing-1));
+  margin-inline: 0;
+  padding-block: var(--ds-spacing-1);
+  padding-inline: var(--ds-spacing-5) var(--ds-spacing-3);
+  border: 1px solid var(--ds-color-outline-1);
+  border-radius: var(--ds-radius-2);
+  background: var(--ds-color-background-surface-1);
+  color: var(--ds-color-text-on-surface);
+  font: var(--ds-type-desktop-body-medium-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.trigger[data-empty="true"] {
+  color: var(--ds-color-text-on-surface-tertiary);
+}
+
+.trigger:hover:not(:disabled) {
+  border-color: var(--ds-color-outline-2);
+  background: var(--ds-color-background-surface-2);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--ds-color-outline-primary);
+  outline-offset: 2px;
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.triggerText {
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: var(--ds-size-icon-1);
+  height: var(--ds-size-icon-1);
+  transition: transform 120ms ease;
+}
+
+.trigger[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}

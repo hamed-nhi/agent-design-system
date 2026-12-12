@@ -1,0 +1,91 @@
+.root {
+  --slider-empty: #d9d9d9;
+  --slider-track-height: 4px;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-3);
+  width: 100%;
+  padding-block: var(--ds-spacing-3);
+  padding-inline: 0;
+  direction: rtl;
+}
+
+.root[data-screen="desktop"][data-size="small"] {
+  --slider-track-height: 4px;
+}
+
+.root[data-screen="desktop"][data-size="medium"] {
+  --slider-track-height: 6px;
+}
+
+.root[data-screen="mobile"][data-size="small"] {
+  --slider-track-height: 2px;
+}
+
+.root[data-screen="mobile"][data-size="medium"] {
+  --slider-track-height: 4px;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.label {
+  color: var(--ds-color-text-on-surface-secondary);
+}
+
+.value {
+  color: var(--ds-color-text-on-surface-tertiary);
+}
+
+.root[data-screen="desktop"][data-size="small"] .label,
+.root[data-screen="desktop"][data-size="small"] .value {
+  font: var(--ds-type-desktop-label-small);
+}
+
+.root[data-screen="desktop"][data-size="medium"] .label,
+.root[data-screen="desktop"][data-size="medium"] .value {
+  font: var(--ds-type-desktop-label-medium-medium);
+}
+
+.root[data-screen="mobile"][data-size="small"] .label,
+.root[data-screen="mobile"][data-size="small"] .value {
+  font: var(--ds-type-mobile-label-small);
+}
+
+.root[data-screen="mobile"][data-size="medium"] .label,
+.root[data-screen="mobile"][data-size="medium"] .value {
+  font: var(--ds-type-mobile-label-medium-medium);
+}
+
+.track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-spacing-0);
+  width: 100%;
+  height: var(--slider-track-height);
+  overflow: hidden;
+}
+
+.fill {
+  width: var(--slider-progress, 0%);
+  height: 100%;
+  flex-shrink: 0;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-background-primary);
+}
+
+.empty {
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+  border-radius: var(--ds-radius-full);
+  background: var(--slider-empty);
+}

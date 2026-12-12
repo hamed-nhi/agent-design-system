@@ -1,0 +1,208 @@
+.root {
+  /* Unchecked stroke hex is not on the Mojavez outline scale. */
+  --checkbox-unchecked-stroke: #bcbfc2;
+  --checkbox-control-size: var(--ds-size-icon-2);
+  --checkbox-halo-size: var(--ds-size-icon-6);
+  --checkbox-radius: 4px;
+  --checkbox-stroke-width: 1.5px;
+  --checkbox-dash-width: 8px;
+
+  box-sizing: border-box;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-size-icon-7);
+  height: var(--ds-size-icon-7);
+  position: relative;
+  vertical-align: top;
+}
+
+.input {
+  grid-area: 1 / 1;
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--ds-size-icon-7);
+  height: var(--ds-size-icon-7);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--checkbox-radius);
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.control {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: var(--ds-size-icon-7);
+  height: var(--ds-size-icon-7);
+  pointer-events: none;
+}
+
+.control::before {
+  content: "";
+  position: absolute;
+  width: var(--checkbox-halo-size);
+  height: var(--checkbox-halo-size);
+  border-radius: 50%;
+}
+
+.control::after {
+  content: "";
+  box-sizing: border-box;
+  width: var(--checkbox-control-size);
+  height: var(--checkbox-control-size);
+  border: var(--checkbox-stroke-width) solid var(--checkbox-unchecked-stroke);
+  border-radius: var(--checkbox-radius);
+  background: transparent;
+}
+
+.input:hover:not(:disabled) + .control::before {
+  background: var(--ds-color-layer-primary-8);
+}
+
+.input:active:not(:disabled) + .control::before {
+  background: var(--ds-color-layer-primary-12);
+}
+
+.input:checked + .control::after,
+.input:indeterminate + .control::after,
+.input[data-indeterminate="true"] + .control::after {
+  border-color: transparent;
+  background: var(--ds-color-background-primary);
+}
+
+.input:disabled + .control::after {
+  border-color: var(--ds-color-outline-1);
+}
+
+.input:disabled:checked + .control::after,
+.input:disabled:indeterminate + .control::after,
+.input:disabled[data-indeterminate="true"] + .control::after {
+  border-color: transparent;
+  background: var(--ds-color-outline-1);
+}
+
+.check {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 7.16px;
+  color: var(--ds-color-text-on-primary);
+  opacity: 0;
+}
+
+.dash {
+  position: absolute;
+  z-index: 1;
+  width: var(--checkbox-dash-width);
+  height: var(--checkbox-stroke-width);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-text-on-primary);
+  opacity: 0;
+}
+
+.input:checked:not(:indeterminate):not([data-indeterminate="true"]) + .control .check {
+  opacity: 1;
+}
+
+.input:indeterminate + .control .dash,
+.input[data-indeterminate="true"] + .control .dash {
+  opacity: 1;
+}
+
+.field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  border-radius: var(--ds-radius-2);
+  cursor: pointer;
+}
+
+.field[data-screen="desktop"] {
+  padding-block: var(--ds-spacing-0);
+  padding-inline-start: 0;
+  padding-inline-end: var(--ds-spacing-5);
+  gap: var(--ds-spacing-2);
+}
+
+.field[data-screen="desktop"][data-description="true"] {
+  padding-block: var(--ds-spacing-3);
+  padding-inline-end: var(--ds-spacing-7);
+}
+
+.field[data-screen="mobile"] {
+  padding-block: 0;
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+  gap: var(--ds-spacing-2);
+}
+
+.field[data-screen="mobile"][data-description="true"] {
+  padding-block: var(--ds-spacing-1);
+  padding-inline-end: var(--ds-spacing-5);
+}
+
+.field[data-screen="desktop"]:hover {
+  background: var(--ds-color-background-surface-1);
+}
+
+.field:active {
+  background: var(--ds-color-background-surface-2);
+}
+
+.copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  min-width: 0;
+  text-align: start;
+}
+
+.field[data-screen="desktop"] .copy {
+  gap: var(--ds-spacing-1);
+}
+
+.field[data-screen="mobile"][data-description="true"] .copy {
+  gap: 0;
+}
+
+.title {
+  color: var(--ds-color-text-on-surface);
+}
+
+.field[data-screen="desktop"] .title {
+  font: var(--ds-type-desktop-body-large-medium);
+}
+
+.field[data-screen="mobile"] .title {
+  font: var(--ds-type-mobile-body-large-medium);
+}
+
+.description {
+  overflow: hidden;
+  min-width: 100%;
+  color: var(--ds-color-text-on-surface-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field[data-screen="desktop"] .description {
+  font: var(--ds-type-desktop-body-medium);
+}
+
+.field[data-screen="mobile"] .description {
+  font: var(--ds-type-mobile-body-medium);
+}

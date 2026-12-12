@@ -1,0 +1,29 @@
+.frame {position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--ds-color-outline-2);background:var(--ds-color-background-main)}
+.bar,.footer {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:var(--ds-spacing-4);padding:var(--ds-spacing-6);background:var(--ds-color-background-surface-1)}
+.brand {margin-inline-end:auto;overflow-wrap:anywhere}
+.actions {display:flex;align-items:center;flex-wrap:wrap;gap:var(--ds-spacing-3)}
+.navigation,.content {padding:var(--ds-spacing-6)}
+.navigation {display:flex;flex-direction:column;gap:var(--ds-spacing-4)}
+.navigation > a {color:inherit;padding:var(--ds-spacing-3);border-inline-start:3px solid transparent}
+.navigation > a[aria-current] {font-weight:700;border-inline-start-color:var(--ds-color-outline-primary)}
+.frame[data-layout=top] {grid-template-columns:minmax(0,1fr)}
+.frame[data-layout=top] .navigation {flex-flow:row wrap}
+.content {min-width:0}
+.toggle {display:none}
+.frame {border-radius:var(--ds-radius-2);box-shadow:var(--ds-elevation-raised)}
+.bar {border-block-end:1px solid var(--ds-color-outline-2)}
+.brand {font:var(--ds-type-desktop-title-small)}
+.navigation {background:var(--ds-color-background-surface-1);border-inline-end:1px solid var(--ds-color-outline-2)}
+.navigation > a,.footer a {color:var(--ds-color-text-primary);text-decoration:none;border-radius:var(--ds-radius-2)}
+.navigation > a {padding:var(--ds-spacing-3) var(--ds-spacing-5)}
+.navigation > a[aria-current],.navigation > a:hover {background:var(--ds-color-primary-100)}
+.navigation > a:focus-visible,.footer a:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.footer {border-block-start:1px solid var(--ds-color-outline-2)}
+.footer a:hover {text-decoration:underline}
+.frame[data-layout=top] .navigation {border-inline-end:0;border-block-end:1px solid var(--ds-color-outline-2)}
+@media(max-width:767px) {
+  .frame {display:block}
+  .toggle {display:inline-flex}
+  .navigation {display:none}
+  .frame[data-open=true] .navigation {position:absolute;inset-inline-start:0;z-index:2;display:flex;flex-direction:column;background:var(--ds-color-background-main);border:1px solid var(--ds-color-outline-2)}
+}

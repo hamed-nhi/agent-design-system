@@ -1,0 +1,130 @@
+.root {
+  box-sizing: border-box;
+  overflow: clip;
+  border-block-end: 1px solid var(--ds-color-outline-0);
+}
+
+/* Open panels let popups (calendar, dropdown) overflow instead of being cut at the edge. */
+.root[data-expanded="true"] {
+  overflow: visible;
+}
+
+.trigger {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding-block: var(--ds-spacing-1);
+  padding-inline: var(--ds-spacing-9);
+  border: none;
+  border-radius: var(--ds-radius-2);
+  background: transparent;
+  color: var(--ds-color-text-on-surface);
+  font: var(--ds-type-desktop-body-large);
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+}
+
+.root[data-screen="mobile"] .trigger {
+  font: var(--ds-type-mobile-body-large);
+}
+
+.root:not([data-expanded="true"]) .trigger:hover {
+  background: var(--ds-color-background-surface-1);
+}
+
+.root:not([data-expanded="true"]) .trigger:active {
+  background: var(--ds-color-background-surface-2);
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+}
+
+.start,
+.end {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.start {
+  gap: var(--ds-spacing-3);
+}
+
+.end {
+  gap: var(--ds-spacing-5);
+}
+
+.root[data-screen="mobile"] .start {
+  gap: var(--ds-spacing-1);
+}
+
+.title {
+  min-width: 0;
+}
+
+.icon,
+.chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.icon {
+  width: var(--ds-size-icon-2);
+  height: var(--ds-size-icon-2);
+}
+
+.root[data-screen="mobile"] .icon {
+  width: var(--ds-size-icon-1);
+  height: var(--ds-size-icon-1);
+}
+
+.chevron {
+  width: var(--ds-size-icon-6);
+  height: var(--ds-size-icon-6);
+  color: var(--ds-color-text-on-surface);
+}
+
+.root[data-screen="mobile"] .chevron {
+  width: var(--ds-size-icon-4);
+  height: var(--ds-size-icon-4);
+}
+
+.icon > *,
+.chevron > * {
+  width: var(--ds-size-icon-2);
+  height: var(--ds-size-icon-2);
+}
+
+.root[data-screen="mobile"] .icon > *,
+.root[data-screen="mobile"] .chevron > * {
+  width: var(--ds-size-icon-1);
+  height: var(--ds-size-icon-1);
+}
+
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.panel {
+  box-sizing: border-box;
+  padding-block: var(--ds-spacing-9);
+  padding-inline: var(--ds-spacing-15);
+  background: var(--ds-color-background-surface-1);
+  color: var(--ds-color-text-on-surface-secondary);
+  font: var(--ds-type-desktop-body-large);
+  text-align: start;
+}
+
+.root[data-screen="mobile"] .panel {
+  font: var(--ds-type-mobile-body-large);
+}

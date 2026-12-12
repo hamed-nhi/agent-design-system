@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 3,
+  "project": {
+    "slug": "social-insurance-pm",
+    "displayName": "تأمین اجتماعی",
+    "subtitle": "زبان طراحی خدمات بیمه‌شده و میز کار کارشناس"
+  },
+  "designSystem": "nasr",
+  "strategy": "theme-and-extend",
+  "designPrinciples": [
+    {"decision":"در هر وضعیت، اقدام بعدی باید برای بیمه‌شده روشن باشد.","source":"بریف فرضی، خواندن وضعیت و تکمیل مدارک"},
+    {"decision":"یادداشت داخلی از پیام قابل مشاهدهٔ بیمه‌شده متمایز باشد.","source":"بریف فرضی، وظایف میز کار کارشناس"},
+    {"decision":"پیش از ثبت، فرصت مرور و اصلاح وجود داشته باشد.","source":"بریف فرضی، گزارش مغایرت سابقه"},
+    {"decision":"خوانایی و پیدا کردن پرونده با تراکم متعادل حفظ شود.","source":"مصاحبهٔ مدیر محصول، تراکم هر دو پنل و شیوهٔ کار صف"}
+  ],
+  "inputs": {
+    "productBrief": "examples/social-insurance-pm/product-brief.md"
+  },
+  "discoverySummary": {
+    "palette": "رسمی و سازمانی با فیروزه‌ای تیره و سطوح خنثی",
+    "themeMode": "light",
+    "appShell": "پوستهٔ مرجع نصر برای هر دو نقش؛ اولویت دیده‌شدن اقدامات روی موبایل بیمه‌شده و حفظ دسترسی به فیلترهای صف در میز کار کارشناس",
+    "density": "متعادل در هر دو پنل",
+    "visualTone": "رسمی، خوانا و متکی به توکن‌ها و کامپوننت‌های نصر",
+    "followUps": [
+      {
+        "question": "ثبت مغایرت از کجا شروع شود؟",
+        "answer": "تصمیم واگذارشده به ایجنت: از ردیف سابقه با اطلاعات از پیش پرشده یا از درخواست جدید برای سابقه‌ای که نمایش داده نمی‌شود."
+      },
+      {
+        "question": "بیمه‌شده چگونه مدارک و اقدام بعدی را بفهمد؟",
+        "answer": "تصمیم واگذارشده به ایجنت: گام جاری و یک اقدام اصلی؛ موارد ضروری و اختیاری جدا و ارسال تکمیلی وابسته به آمادگی موارد ضروری است."
+      },
+      {
+        "question": "کارشناس چگونه پرونده را پیدا کند و نتیجه را اعلام کند؟",
+        "answer": "تصمیم واگذارشده به ایجنت: جست‌وجوی کد پیگیری و فیلتر وضعیت، قدیمی‌ترین درخواست‌های باز در ابتدا، توضیح قابل ارسال جدا از یادداشت داخلی."
+      }
+    ]
+  },
+  "themeOverrides": [
+    {
+      "token": "--ds-color-primary-50",
+      "value": "#edf9f7",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-100",
+      "value": "#d0f0eb",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-200",
+      "value": "#a7e2da",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-300",
+      "value": "#75ccc2",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-400",
+      "value": "#47acaa",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-500",
+      "value": "#196d73",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-600",
+      "value": "#08434a",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-700",
+      "value": "#114e55",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-800",
+      "value": "#0f4048",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    },
+    {
+      "token": "--ds-color-primary-900",
+      "value": "#0b3038",
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "insurance-history",
+      "description": "فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده.",
+      "sources": [
+        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "تصمیم‌های مصاحبهٔ همین گفتگو"
+      ]
+    },
+    {
+      "id": "discrepancy-intake",
+      "description": "دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی.",
+      "sources": [
+        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "تصمیم‌های مصاحبهٔ همین گفتگو"
+      ]
+    },
+    {
+      "id": "document-completion",
+      "description": "موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود.",
+      "sources": [
+        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "تصمیم‌های مصاحبهٔ همین گفتگو"
+      ]
+    },
+    {
+      "id": "request-timeline",
+      "description": "گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد.",
+      "sources": [
+        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "تصمیم‌های مصاحبهٔ همین گفتگو"
+      ]
+    },
+    {
+      "id": "review-work-queue",
+      "description": "جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند.",
+      "sources": [
+        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "تصمیم‌های مصاحبهٔ همین گفتگو"
+      ]
+    },
+    {
+      "id": "case-review",
+      "description": "درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود.",
+      "sources": [
+        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "تصمیم‌های مصاحبهٔ همین گفتگو"
+      ]
+    },
+    {
+      "id": "review-outcome",
+      "description": "کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد.",
+      "sources": [
+        "generated/ds-runs/social-insurance-pm-v1/product-brief.md",
+        "تصمیم‌های مصاحبهٔ همین گفتگو"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "items": [
+    {
+      "id": "insurance-history",
+      "kind": "pattern",
+      "name": "جدول و خلاصهٔ سابقه",
+      "tier": 1,
+      "requirementIds": [
+        "insurance-history"
+      ],
+      "nasrExports": [
+        "Table",
+        "Badge",
+        "Button"
+      ],
+      "approach": "فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده.",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "discrepancy-intake",
+      "kind": "pattern",
+      "name": "ثبت و مرور درخواست مغایرت",
+      "tier": 2,
+      "requirementIds": [
+        "discrepancy-intake"
+      ],
+      "nasrExports": [
+        "Stepper",
+        "TextField",
+        "Button"
+      ],
+      "approach": "دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی.",
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "id": "document-completion",
+      "kind": "pattern",
+      "name": "چک‌لیست تکمیل مدارک",
+      "tier": 2,
+      "requirementIds": [
+        "document-completion"
+      ],
+      "nasrExports": [
+        "FileUpload",
+        "FileItem",
+        "Badge",
+        "Button"
+      ],
+      "approach": "موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود.",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "request-timeline",
+      "kind": "pattern",
+      "name": "خط زمانی و اقدام بعدی",
+      "tier": 1,
+      "requirementIds": [
+        "request-timeline"
+      ],
+      "nasrExports": [
+        "Accordion",
+        "Badge",
+        "Button"
+      ],
+      "approach": "گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد.",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "review-work-queue",
+      "kind": "pattern",
+      "name": "صف بررسی کارشناسان",
+      "tier": 1,
+      "requirementIds": [
+        "review-work-queue"
+      ],
+      "nasrExports": [
+        "Table",
+        "Search",
+        "Badge",
+        "FilterBar"
+      ],
+      "approach": "جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند.",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "case-review",
+      "kind": "pattern",
+      "name": "خلاصهٔ پرونده و مدارک",
+      "tier": 1,
+      "requirementIds": [
+        "case-review"
+      ],
+      "nasrExports": [
+        "Accordion",
+        "Badge",
+        "FileItem"
+      ],
+      "approach": "درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود.",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "review-outcome",
+      "kind": "pattern",
+      "name": "ثبت نتیجهٔ بررسی",
+      "tier": 2,
+      "requirementIds": [
+        "review-outcome"
+      ],
+      "nasrExports": [
+        "TextField",
+        "Button",
+        "Badge"
+      ],
+      "approach": "کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد.",
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ]
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "approvedAt": null,
+    "planHash": null
+  },
+  "foundation": {
+    "primary": "--ds-color-background-primary",
+    "accent": "--ds-color-primary-600",
+    "surface": "--ds-color-background-main",
+    "border": "--ds-color-outline-2",
+    "neutral": "--ds-color-background-surface-2",
+    "info": "--ds-color-primary-100",
+    "success": "--ds-color-success-100",
+    "warning": "--ds-color-warning-100",
+    "danger": "--ds-color-error-100",
+    "heading": "--ds-type-desktop-header-medium",
+    "body": "--ds-type-desktop-body-medium",
+    "caption": "--ds-type-desktop-label-small",
+    "spacing": "--ds-spacing-6"
+  }
+}

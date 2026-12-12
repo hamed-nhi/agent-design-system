@@ -1,0 +1,17 @@
+{
+  "name": "design-system-agent",
+  "private": true,
+  "scripts": {
+    "catalog": "node scripts/index-nasr-catalog.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "axe-core": "4.14.1",
+    "jalaali-js": "2.0.1",
+    "postcss": "8.5.23",
+    "typescript": "5.9.3"
+  }
+}

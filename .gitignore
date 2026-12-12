@@ -1,0 +1,5 @@
+generated/
+exports/
+node_modules/
+.env
+.env.*

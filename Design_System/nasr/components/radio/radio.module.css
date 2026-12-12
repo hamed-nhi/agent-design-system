@@ -1,0 +1,164 @@
+.radio {
+  /* Unchecked ring hex is not on the Mojavez outline scale. */
+  --radio-unchecked-stroke: #bcbfc2;
+  --radio-control-size: var(--ds-size-icon-2);
+  --radio-dot-size: var(--ds-size-icon-0);
+  --radio-halo-size: var(--ds-size-icon-6);
+  --radio-stroke-width: 1.5px;
+
+  box-sizing: border-box;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--ds-size-icon-7);
+  height: var(--ds-size-icon-7);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  vertical-align: top;
+  position: relative;
+}
+
+.radio::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--radio-halo-size);
+  height: var(--radio-halo-size);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.radio::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--radio-control-size);
+  height: var(--radio-control-size);
+  border: var(--radio-stroke-width) solid var(--radio-unchecked-stroke);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.radio:checked::after {
+  border-color: var(--ds-color-background-primary);
+  background: radial-gradient(
+    circle at center,
+    var(--ds-color-background-primary) 0 6px,
+    transparent 6px
+  );
+}
+
+.radio:hover:not(:disabled)::before {
+  background: var(--ds-color-layer-primary-8);
+}
+
+.radio:active:not(:disabled)::before {
+  background: var(--ds-color-layer-primary-12);
+}
+
+.radio:disabled {
+  cursor: not-allowed;
+}
+
+.radio:disabled::after {
+  border-color: var(--ds-color-outline-1);
+}
+
+.radio:disabled:checked::after {
+  background: radial-gradient(circle at center, var(--ds-color-outline-1) 0 6px, transparent 6px);
+}
+
+.field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  border-radius: var(--ds-radius-2);
+  cursor: pointer;
+}
+
+.field[data-screen="desktop"] {
+  padding-block: var(--ds-spacing-0);
+  padding-inline-start: 0;
+  padding-inline-end: var(--ds-spacing-5);
+  gap: var(--ds-spacing-2);
+}
+
+.field[data-screen="desktop"][data-description="true"] {
+  padding-block: var(--ds-spacing-3);
+}
+
+.field[data-screen="mobile"] {
+  padding: 0;
+  gap: 0;
+}
+
+.field[data-screen="mobile"][data-description="true"] {
+  padding-block: var(--ds-spacing-1);
+}
+
+.field[data-screen="desktop"]:hover {
+  background: var(--ds-color-background-surface-1);
+}
+
+.field:active {
+  background: var(--ds-color-background-surface-2);
+}
+
+.copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  min-width: 0;
+  text-align: start;
+}
+
+.field[data-screen="desktop"] .copy {
+  gap: var(--ds-spacing-1);
+}
+
+.field[data-screen="mobile"][data-description="true"] .copy {
+  gap: 0;
+}
+
+.title {
+  color: var(--ds-color-text-on-surface);
+}
+
+.field[data-screen="desktop"] .title {
+  font: var(--ds-type-desktop-body-large-medium);
+}
+
+.field[data-screen="mobile"] .title {
+  font: var(--ds-type-mobile-body-large-medium);
+}
+
+.description {
+  overflow: hidden;
+  min-width: 100%;
+  color: var(--ds-color-text-on-surface-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field[data-screen="desktop"] .description {
+  font: var(--ds-type-desktop-body-medium);
+}
+
+.field[data-screen="mobile"] .description {
+  font: var(--ds-type-mobile-body-medium);
+}

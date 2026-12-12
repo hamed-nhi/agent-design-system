@@ -1,0 +1,107 @@
+/**
+ * Mojavez primitive color palettes.
+ *
+ * Source: Color board frames 2078:51064 (hex labels) and local collection
+ * VariableCollectionId:2078:50808 where a variable exists.
+ *
+ * Board-only steps are included because they are documented on the Mojavez
+ * Color board. External library palettes are omitted.
+ */
+:root {
+  /* Primary — board Color; variables exist for 100, 400, 500, 600, 700, 900 */
+  --ds-color-primary-50: #f2f7ff;
+  --ds-color-primary-100: #dcebff;
+  --ds-color-primary-200: #b8d6ff;
+  --ds-color-primary-300: #8fbfff;
+  --ds-color-primary-400: #66a8ff;
+  --ds-color-primary-500: #3a8dff;
+  --ds-color-primary-600: #2f74d6;
+  --ds-color-primary-700: #255cad;
+  --ds-color-primary-800: #1b4485;
+  --ds-color-primary-900: #112d5c;
+
+  /*
+   * Technology — Figma variables Technology/*; board label is
+   * "Accent (Technology & Monitoring)". Board-only: 50, 900.
+   */
+  --ds-color-technology-50: #f0fdfd;
+  --ds-color-technology-100: #d3f7f7;
+  --ds-color-technology-200: #a7efef;
+  --ds-color-technology-300: #74e4e3;
+  --ds-color-technology-400: #45d8d7;
+  --ds-color-technology-500: #1bc8c7;
+  --ds-color-technology-600: #16a6a5;
+  --ds-color-technology-700: #118383;
+  --ds-color-technology-800: #0c6160;
+  --ds-color-technology-900: #073e3e;
+
+  /*
+   * Property — Figma variable Property/500; remaining steps are Color board
+   * "Warm Accent (Property)" only.
+   */
+  --ds-color-property-50: #fff7ed;
+  --ds-color-property-100: #fdebd3;
+  --ds-color-property-200: #fad7a7;
+  --ds-color-property-300: #f6c27b;
+  --ds-color-property-400: #f0b15e;
+  --ds-color-property-500: #e2a65a;
+  --ds-color-property-600: #c48746;
+  --ds-color-property-700: #9e6a36;
+  --ds-color-property-800: #784e27;
+  --ds-color-property-900: #523319;
+
+  /*
+   * Success — Color board family Success. Local variables are named Land/*.
+   * Mojavez Badge Type=succes and TextField State=success bind these variables.
+   */
+  --ds-color-success-50: #f3fbf4;
+  --ds-color-success-100: #dcf3df;
+  --ds-color-success-200: #b9e5c0;
+  --ds-color-success-300: #8fd69c;
+  --ds-color-success-400: #6bc77c;
+  --ds-color-success-500: #58b368;
+  --ds-color-success-600: #489456;
+  --ds-color-success-700: #3a7544;
+  --ds-color-success-800: #2b5632;
+  --ds-color-success-900: #1d3821;
+
+  /* Error — board Color; variables exist except 50, 200, 300 */
+  --ds-color-error-50: #fff5f5;
+  --ds-color-error-100: #ffe1e3;
+  --ds-color-error-200: #ffb8bd;
+  --ds-color-error-300: #ff8a94;
+  --ds-color-error-400: #f86a76;
+  --ds-color-error-500: #e63946;
+  --ds-color-error-600: #cc2e3c;
+  --ds-color-error-700: #a1222f;
+  --ds-color-error-800: #7b1823;
+  --ds-color-error-900: #4c0f17;
+
+  /* Warning — board Color; variables exist except 200, 300, 600, 800 */
+  --ds-color-warning-50: #fffcf2;
+  --ds-color-warning-100: #fff7cc;
+  --ds-color-warning-200: #fceb99;
+  --ds-color-warning-300: #f9df66;
+  --ds-color-warning-400: #f7d845;
+  --ds-color-warning-500: #f6d539;
+  --ds-color-warning-600: #d9b930;
+  --ds-color-warning-700: #b29527;
+  --ds-color-warning-800: #8a6b00;
+  --ds-color-warning-900: #5c4700;
+
+  /*
+   * Neutral — Color board scale. Local variables exist only for Neutral/100
+   * and Neutral/500; remaining steps are board values also used as semantic aliases.
+   */
+  --ds-color-neutral-0: #ffffff;
+  --ds-color-neutral-50: #f9fafb;
+  --ds-color-neutral-100: #f3f4f6;
+  --ds-color-neutral-200: #e5e7eb;
+  --ds-color-neutral-300: #d1d5db;
+  --ds-color-neutral-400: #9ca3af;
+  --ds-color-neutral-500: #6b7280;
+  --ds-color-neutral-600: #4b5563;
+  --ds-color-neutral-700: #374151;
+  --ds-color-neutral-800: #1f2937;
+  --ds-color-neutral-900: #111827;
+}

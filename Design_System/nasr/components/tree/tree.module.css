@@ -1,0 +1,118 @@
+.tree {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  box-sizing: border-box;
+}
+
+.row {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-spacing-3);
+  min-height: var(--ds-size-icon-6);
+  padding-block: var(--ds-spacing-1);
+  padding-inline-end: var(--ds-spacing-3);
+}
+
+.disclosure {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-icon-6);
+  height: var(--ds-size-icon-6);
+  padding: 0;
+  border: none;
+  border-radius: var(--ds-radius-2);
+  background: transparent;
+  color: var(--ds-color-text-on-surface);
+  cursor: pointer;
+  appearance: none;
+}
+
+.disclosure:hover {
+  background: var(--ds-color-background-surface-1);
+}
+
+.disclosure:active {
+  background: var(--ds-color-background-surface-2);
+}
+
+.disclosure:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chevronSpacer {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--ds-size-icon-6);
+  height: var(--ds-size-icon-6);
+}
+
+.chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-icon-2);
+  height: var(--ds-size-icon-2);
+}
+
+.chevron > * {
+  width: var(--ds-size-icon-2);
+  height: var(--ds-size-icon-2);
+}
+
+.content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: var(--ds-spacing-3);
+  color: var(--ds-color-text-on-surface);
+  font: var(--ds-type-desktop-body-large);
+  text-align: start;
+}
+
+.item[data-screen="mobile"] .content {
+  font: var(--ds-type-mobile-body-large);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-icon-2);
+  height: var(--ds-size-icon-2);
+  color: inherit;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trailing {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ds-spacing-3);
+  margin-inline-start: auto;
+}
+
+.panel {
+  padding-inline-start: var(--ds-spacing-9);
+}

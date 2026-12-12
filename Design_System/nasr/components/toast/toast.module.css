@@ -1,0 +1,190 @@
+.root {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-spacing-12);
+  overflow: clip;
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 2 * var(--ds-spacing-9)));
+  padding-block: var(--ds-spacing-5) var(--ds-spacing-7);
+  padding-inline: var(--ds-spacing-5);
+  border-radius: var(--ds-radius-2);
+  color: var(--ds-color-text-on-inverse);
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.36);
+  --ds-toast-accent: var(--ds-color-primary-400);
+  --ds-toast-duration: 3s;
+}
+
+.root[data-tone="primary"] {
+  background: var(--ds-color-background-inverse);
+  --ds-toast-accent: var(--ds-color-primary-400);
+}
+
+.root[data-tone="warning"] {
+  background: var(--ds-color-warning-900);
+  --ds-toast-accent: var(--ds-color-warning-400);
+}
+
+.root[data-tone="error"] {
+  background: var(--ds-color-error-900);
+  --ds-toast-accent: var(--ds-color-error-400);
+}
+
+.root[data-screen="mobile"] {
+  gap: var(--ds-spacing-9);
+  padding-block: var(--ds-spacing-3) var(--ds-spacing-5);
+  padding-inline: var(--ds-spacing-3);
+}
+
+/*
+ * Every toast of the app shows here: top corner at the inline end (left in
+ * RTL), clear of the sidebar, and all at one width so short and long messages
+ * look alike.
+ */
+.viewport {
+  position: fixed;
+  z-index: 40;
+  inset-block-start: var(--ds-spacing-9);
+  inset-inline-end: var(--ds-spacing-9);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-spacing-5);
+  width: min(28rem, calc(100vw - 2 * var(--ds-spacing-9)));
+  /* Page shells stretch their direct children to full width; the cap keeps the size either way. */
+  max-width: min(28rem, calc(100vw - 2 * var(--ds-spacing-9)));
+  pointer-events: none;
+}
+
+.viewport > * {
+  pointer-events: auto;
+}
+
+.viewport > .root {
+  justify-content: space-between;
+  width: 100%;
+  max-width: none;
+}
+
+.viewport .text {
+  white-space: normal;
+}
+
+.message,
+.actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-spacing-3);
+  min-width: 0;
+}
+
+.icon,
+.dismiss {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-icon-3);
+  height: var(--ds-size-icon-3);
+  color: inherit;
+}
+
+.root[data-screen="mobile"] .icon,
+.root[data-screen="mobile"] .dismiss {
+  width: var(--ds-size-icon-2);
+  height: var(--ds-size-icon-2);
+}
+
+.icon > *,
+.dismiss > * {
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  font: var(--ds-type-desktop-body-large);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.root[data-screen="mobile"] .text {
+  font: var(--ds-type-mobile-body-large);
+}
+
+.action {
+  color: var(--ds-toast-accent);
+}
+
+.dismiss {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ds-radius-2);
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.progress {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 14.5px;
+  height: 3px;
+  background: var(--ds-toast-accent);
+}
+
+.progress[data-mode="controlled"] {
+  width: calc((100% - 29px) * var(--ds-toast-progress, 0));
+}
+
+.progress[data-mode="auto"] {
+  width: calc(100% - 29px);
+  transform-origin: inline-start;
+  animation: ds-toast-progress var(--ds-toast-duration, 3s) linear forwards;
+}
+
+:dir(rtl) .progress[data-mode="auto"] {
+  transform-origin: right;
+}
+
+:dir(ltr) .progress[data-mode="auto"] {
+  transform-origin: left;
+}
+
+.root[data-paused="true"] .progress[data-mode="auto"] {
+  animation-play-state: paused;
+}
+
+.root[data-screen="mobile"] .progress {
+  inset-inline-start: 7.5px;
+}
+
+.root[data-screen="mobile"] .progress[data-mode="controlled"] {
+  width: calc((100% - 15px) * var(--ds-toast-progress, 0));
+}
+
+.root[data-screen="mobile"] .progress[data-mode="auto"] {
+  width: calc(100% - 15px);
+}
+
+@keyframes ds-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress[data-mode="auto"] {
+    animation: none;
+  }
+}

@@ -1,0 +1,11 @@
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-spacing-3);
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+}

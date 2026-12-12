@@ -1,0 +1,312 @@
+/**
+ * Mojavez typography tokens from local Text Styles.
+ *
+ * Family: IRANSansXVF (variable webfont; see font-face.css).
+ * Axes from font metadata: wght 100–1000, DOTS 0–8 (Figma DOTS=0).
+ * Type Scaling board line-heights are not used where they conflict
+ * (Display/Header desktop board 140% vs local styles 120%).
+ *
+ * Figma typo Mobile/Display/medim maps to medium.
+ * Figma suffix -db (Label) and -m (Body) map to -medium (weight 500).
+ *
+ * Desktop and Mobile are separate token groups. No breakpoint is invented
+ * to switch between them.
+ */
+:root {
+  --ds-font-family-sans: "IRANSansXVF", sans-serif;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-bold: 700;
+  --ds-font-letter-spacing: 0;
+  --ds-font-axis-dots: 0;
+
+  /* Desktop/Display — local styles; line-height 120% */
+  --ds-type-desktop-display-large-size: 57px;
+  --ds-type-desktop-display-large-line-height: 1.2;
+  --ds-type-desktop-display-large-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-display-large: var(--ds-type-desktop-display-large-weight)
+    var(--ds-type-desktop-display-large-size) / var(--ds-type-desktop-display-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-display-medium-size: 45px;
+  --ds-type-desktop-display-medium-line-height: 1.2;
+  --ds-type-desktop-display-medium-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-display-medium: var(--ds-type-desktop-display-medium-weight)
+    var(--ds-type-desktop-display-medium-size) / var(--ds-type-desktop-display-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-display-small-size: 36px;
+  --ds-type-desktop-display-small-line-height: 1.2;
+  --ds-type-desktop-display-small-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-display-small: var(--ds-type-desktop-display-small-weight)
+    var(--ds-type-desktop-display-small-size) / var(--ds-type-desktop-display-small-line-height)
+    var(--ds-font-family-sans);
+
+  /* Desktop/Header — local styles; line-height 120% */
+  --ds-type-desktop-header-large-size: 36px;
+  --ds-type-desktop-header-large-line-height: 1.2;
+  --ds-type-desktop-header-large-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-header-large: var(--ds-type-desktop-header-large-weight)
+    var(--ds-type-desktop-header-large-size) / var(--ds-type-desktop-header-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-header-medium-size: 28px;
+  --ds-type-desktop-header-medium-line-height: 1.2;
+  --ds-type-desktop-header-medium-weight: var(--ds-font-weight-bold);
+  --ds-type-desktop-header-medium: var(--ds-type-desktop-header-medium-weight)
+    var(--ds-type-desktop-header-medium-size) / var(--ds-type-desktop-header-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-header-small-size: 24px;
+  --ds-type-desktop-header-small-line-height: 1.2;
+  --ds-type-desktop-header-small-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-header-small: var(--ds-type-desktop-header-small-weight)
+    var(--ds-type-desktop-header-small-size) / var(--ds-type-desktop-header-small-line-height)
+    var(--ds-font-family-sans);
+
+  /* Desktop/Title — Medium / 130% */
+  --ds-type-desktop-title-large-size: 22px;
+  --ds-type-desktop-title-large-line-height: 1.3;
+  --ds-type-desktop-title-large-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-title-large: var(--ds-type-desktop-title-large-weight)
+    var(--ds-type-desktop-title-large-size) / var(--ds-type-desktop-title-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-title-medium-size: 16px;
+  --ds-type-desktop-title-medium-line-height: 1.3;
+  --ds-type-desktop-title-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-title-medium: var(--ds-type-desktop-title-medium-weight)
+    var(--ds-type-desktop-title-medium-size) / var(--ds-type-desktop-title-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-title-small-size: 14px;
+  --ds-type-desktop-title-small-line-height: 1.3;
+  --ds-type-desktop-title-small-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-title-small: var(--ds-type-desktop-title-small-weight)
+    var(--ds-type-desktop-title-small-size) / var(--ds-type-desktop-title-small-line-height)
+    var(--ds-font-family-sans);
+
+  /* Desktop/Body — Regular / 180%; -m → medium weight */
+  --ds-type-desktop-body-large-size: 16px;
+  --ds-type-desktop-body-large-line-height: 1.8;
+  --ds-type-desktop-body-large-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-body-large: var(--ds-type-desktop-body-large-weight)
+    var(--ds-type-desktop-body-large-size) / var(--ds-type-desktop-body-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-body-medium-size: 14px;
+  --ds-type-desktop-body-medium-line-height: 1.8;
+  --ds-type-desktop-body-medium-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-body-medium: var(--ds-type-desktop-body-medium-weight)
+    var(--ds-type-desktop-body-medium-size) / var(--ds-type-desktop-body-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-body-small-size: 12px;
+  --ds-type-desktop-body-small-line-height: 1.8;
+  --ds-type-desktop-body-small-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-body-small: var(--ds-type-desktop-body-small-weight)
+    var(--ds-type-desktop-body-small-size) / var(--ds-type-desktop-body-small-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-body-large-medium-size: 16px;
+  --ds-type-desktop-body-large-medium-line-height: 1.8;
+  --ds-type-desktop-body-large-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-body-large-medium: var(--ds-type-desktop-body-large-medium-weight)
+    var(--ds-type-desktop-body-large-medium-size) /
+    var(--ds-type-desktop-body-large-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-desktop-body-medium-medium-size: 14px;
+  --ds-type-desktop-body-medium-medium-line-height: 1.8;
+  --ds-type-desktop-body-medium-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-body-medium-medium: var(--ds-type-desktop-body-medium-medium-weight)
+    var(--ds-type-desktop-body-medium-medium-size) /
+    var(--ds-type-desktop-body-medium-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-desktop-body-small-medium-size: 12px;
+  --ds-type-desktop-body-small-medium-line-height: 1.8;
+  --ds-type-desktop-body-small-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-body-small-medium: var(--ds-type-desktop-body-small-medium-weight)
+    var(--ds-type-desktop-body-small-medium-size) /
+    var(--ds-type-desktop-body-small-medium-line-height) var(--ds-font-family-sans);
+
+  /* Desktop/Label — 150%; -db → medium weight */
+  --ds-type-desktop-label-large-medium-size: 14px;
+  --ds-type-desktop-label-large-medium-line-height: 1.5;
+  --ds-type-desktop-label-large-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-label-large-medium: var(--ds-type-desktop-label-large-medium-weight)
+    var(--ds-type-desktop-label-large-medium-size) /
+    var(--ds-type-desktop-label-large-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-desktop-label-large-size: 14px;
+  --ds-type-desktop-label-large-line-height: 1.5;
+  --ds-type-desktop-label-large-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-label-large: var(--ds-type-desktop-label-large-weight)
+    var(--ds-type-desktop-label-large-size) / var(--ds-type-desktop-label-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-label-medium-medium-size: 12px;
+  --ds-type-desktop-label-medium-medium-line-height: 1.5;
+  --ds-type-desktop-label-medium-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-label-medium-medium: var(--ds-type-desktop-label-medium-medium-weight)
+    var(--ds-type-desktop-label-medium-medium-size) /
+    var(--ds-type-desktop-label-medium-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-desktop-label-medium-size: 12px;
+  --ds-type-desktop-label-medium-line-height: 1.5;
+  --ds-type-desktop-label-medium-weight: var(--ds-font-weight-regular);
+  --ds-type-desktop-label-medium: var(--ds-type-desktop-label-medium-weight)
+    var(--ds-type-desktop-label-medium-size) / var(--ds-type-desktop-label-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-desktop-label-small-size: 11px;
+  --ds-type-desktop-label-small-line-height: 1.5;
+  --ds-type-desktop-label-small-weight: var(--ds-font-weight-medium);
+  --ds-type-desktop-label-small: var(--ds-type-desktop-label-small-weight)
+    var(--ds-type-desktop-label-small-size) / var(--ds-type-desktop-label-small-line-height)
+    var(--ds-font-family-sans);
+
+  /* Mobile/Display — local styles; medim → medium */
+  --ds-type-mobile-display-large-size: 36px;
+  --ds-type-mobile-display-large-line-height: 1.2;
+  --ds-type-mobile-display-large-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-display-large: var(--ds-type-mobile-display-large-weight)
+    var(--ds-type-mobile-display-large-size) / var(--ds-type-mobile-display-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-display-medium-size: 32px;
+  --ds-type-mobile-display-medium-line-height: 1.2;
+  --ds-type-mobile-display-medium-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-display-medium: var(--ds-type-mobile-display-medium-weight)
+    var(--ds-type-mobile-display-medium-size) / var(--ds-type-mobile-display-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-display-small-size: 28px;
+  --ds-type-mobile-display-small-line-height: 1.2;
+  --ds-type-mobile-display-small-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-display-small: var(--ds-type-mobile-display-small-weight)
+    var(--ds-type-mobile-display-small-size) / var(--ds-type-mobile-display-small-line-height)
+    var(--ds-font-family-sans);
+
+  /* Mobile/Header */
+  --ds-type-mobile-header-large-size: 26px;
+  --ds-type-mobile-header-large-line-height: 1.2;
+  --ds-type-mobile-header-large-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-header-large: var(--ds-type-mobile-header-large-weight)
+    var(--ds-type-mobile-header-large-size) / var(--ds-type-mobile-header-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-header-medium-size: 24px;
+  --ds-type-mobile-header-medium-line-height: 1.2;
+  --ds-type-mobile-header-medium-weight: var(--ds-font-weight-bold);
+  --ds-type-mobile-header-medium: var(--ds-type-mobile-header-medium-weight)
+    var(--ds-type-mobile-header-medium-size) / var(--ds-type-mobile-header-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-header-small-size: 22px;
+  --ds-type-mobile-header-small-line-height: 1.2;
+  --ds-type-mobile-header-small-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-header-small: var(--ds-type-mobile-header-small-weight)
+    var(--ds-type-mobile-header-small-size) / var(--ds-type-mobile-header-small-line-height)
+    var(--ds-font-family-sans);
+
+  /* Mobile/Title — Medium / 130%; local style is Medium, not board DemiBold */
+  --ds-type-mobile-title-large-size: 20px;
+  --ds-type-mobile-title-large-line-height: 1.3;
+  --ds-type-mobile-title-large-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-title-large: var(--ds-type-mobile-title-large-weight)
+    var(--ds-type-mobile-title-large-size) / var(--ds-type-mobile-title-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-title-medium-size: 14px;
+  --ds-type-mobile-title-medium-line-height: 1.3;
+  --ds-type-mobile-title-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-title-medium: var(--ds-type-mobile-title-medium-weight)
+    var(--ds-type-mobile-title-medium-size) / var(--ds-type-mobile-title-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-title-small-size: 12px;
+  --ds-type-mobile-title-small-line-height: 1.3;
+  --ds-type-mobile-title-small-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-title-small: var(--ds-type-mobile-title-small-weight)
+    var(--ds-type-mobile-title-small-size) / var(--ds-type-mobile-title-small-line-height)
+    var(--ds-font-family-sans);
+
+  /* Mobile/Body — large 180%; medium/small 150% */
+  --ds-type-mobile-body-large-size: 14px;
+  --ds-type-mobile-body-large-line-height: 1.8;
+  --ds-type-mobile-body-large-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-body-large: var(--ds-type-mobile-body-large-weight)
+    var(--ds-type-mobile-body-large-size) / var(--ds-type-mobile-body-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-body-medium-size: 12px;
+  --ds-type-mobile-body-medium-line-height: 1.5;
+  --ds-type-mobile-body-medium-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-body-medium: var(--ds-type-mobile-body-medium-weight)
+    var(--ds-type-mobile-body-medium-size) / var(--ds-type-mobile-body-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-body-small-size: 11px;
+  --ds-type-mobile-body-small-line-height: 1.5;
+  --ds-type-mobile-body-small-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-body-small: var(--ds-type-mobile-body-small-weight)
+    var(--ds-type-mobile-body-small-size) / var(--ds-type-mobile-body-small-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-body-large-medium-size: 14px;
+  --ds-type-mobile-body-large-medium-line-height: 1.8;
+  --ds-type-mobile-body-large-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-body-large-medium: var(--ds-type-mobile-body-large-medium-weight)
+    var(--ds-type-mobile-body-large-medium-size) /
+    var(--ds-type-mobile-body-large-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-mobile-body-medium-medium-size: 12px;
+  --ds-type-mobile-body-medium-medium-line-height: 1.5;
+  --ds-type-mobile-body-medium-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-body-medium-medium: var(--ds-type-mobile-body-medium-medium-weight)
+    var(--ds-type-mobile-body-medium-medium-size) /
+    var(--ds-type-mobile-body-medium-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-mobile-body-small-medium-size: 11px;
+  --ds-type-mobile-body-small-medium-line-height: 1.5;
+  --ds-type-mobile-body-small-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-body-small-medium: var(--ds-type-mobile-body-small-medium-weight)
+    var(--ds-type-mobile-body-small-medium-size) /
+    var(--ds-type-mobile-body-small-medium-line-height) var(--ds-font-family-sans);
+
+  /* Mobile/Label */
+  --ds-type-mobile-label-large-medium-size: 12px;
+  --ds-type-mobile-label-large-medium-line-height: 1.5;
+  --ds-type-mobile-label-large-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-label-large-medium: var(--ds-type-mobile-label-large-medium-weight)
+    var(--ds-type-mobile-label-large-medium-size) /
+    var(--ds-type-mobile-label-large-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-mobile-label-large-size: 12px;
+  --ds-type-mobile-label-large-line-height: 1.5;
+  --ds-type-mobile-label-large-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-label-large: var(--ds-type-mobile-label-large-weight)
+    var(--ds-type-mobile-label-large-size) / var(--ds-type-mobile-label-large-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-label-medium-medium-size: 11px;
+  --ds-type-mobile-label-medium-medium-line-height: 1.5;
+  --ds-type-mobile-label-medium-medium-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-label-medium-medium: var(--ds-type-mobile-label-medium-medium-weight)
+    var(--ds-type-mobile-label-medium-medium-size) /
+    var(--ds-type-mobile-label-medium-medium-line-height) var(--ds-font-family-sans);
+
+  --ds-type-mobile-label-medium-size: 11px;
+  --ds-type-mobile-label-medium-line-height: 1.5;
+  --ds-type-mobile-label-medium-weight: var(--ds-font-weight-regular);
+  --ds-type-mobile-label-medium: var(--ds-type-mobile-label-medium-weight)
+    var(--ds-type-mobile-label-medium-size) / var(--ds-type-mobile-label-medium-line-height)
+    var(--ds-font-family-sans);
+
+  --ds-type-mobile-label-small-size: 10px;
+  --ds-type-mobile-label-small-line-height: 1.5;
+  --ds-type-mobile-label-small-weight: var(--ds-font-weight-medium);
+  --ds-type-mobile-label-small: var(--ds-type-mobile-label-small-weight)
+    var(--ds-type-mobile-label-small-size) / var(--ds-type-mobile-label-small-line-height)
+    var(--ds-font-family-sans);
+}

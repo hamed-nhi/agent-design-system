@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "project": "social-insurance",
+  "runId": "",
+  "designSystem": "nasr",
+  "planHash": "",
+  "integration": {
+    "installPath": "src/design-system",
+    "entryPoint": "@/design-system",
+    "globalStyles": "@/design-system/styles/index.css",
+    "themeOverridesFile": "styles/theme-overrides.css",
+    "cssImportOrder": [
+      "@/design-system/styles/index.css",
+      "@/design-system/styles/theme-overrides.css"
+    ],
+    "aliases": {
+      "@/*": "./src/*"
+    },
+    "dependencies": {
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "jalaali-js": "2.0.1"
+    }
+  },
+  "showcases": [
+    {
+      "id": "insurance-history",
+      "exportName": "InsuranceHistory",
+      "importPath": "@/design-system/patterns",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "claim-timeline",
+      "exportName": "ClaimTimeline",
+      "importPath": "@/design-system/patterns",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "document-readiness",
+      "exportName": "DocumentReadiness",
+      "importPath": "@/design-system/patterns",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    }
+  ]
+}

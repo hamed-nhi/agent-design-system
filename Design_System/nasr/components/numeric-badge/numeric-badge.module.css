@@ -1,0 +1,82 @@
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.root[data-kind="count"][data-priority="primary"] {
+  background: var(--ds-color-error-500);
+  color: var(--ds-color-text-on-primary);
+}
+
+.root[data-kind="count"][data-priority="secondary"] {
+  background: var(--ds-color-error-100);
+  color: var(--ds-color-error-800);
+}
+
+.root[data-kind="count"][data-screen="desktop"] {
+  font: var(--ds-type-desktop-label-small);
+}
+
+.root[data-kind="count"][data-screen="mobile"] {
+  font: var(--ds-type-mobile-label-small);
+}
+
+.root[data-kind="count"][data-screen="desktop"][data-size="small"] {
+  width: var(--ds-spacing-6);
+  height: var(--ds-spacing-6);
+}
+
+.root[data-kind="count"][data-screen="desktop"][data-size="medium"] {
+  width: var(--ds-spacing-7);
+  height: var(--ds-spacing-7);
+}
+
+.root[data-kind="count"][data-screen="desktop"][data-size="large"] {
+  width: var(--ds-spacing-8);
+  height: var(--ds-spacing-8);
+}
+
+.root[data-kind="count"][data-screen="mobile"][data-size="small"] {
+  width: var(--ds-spacing-5);
+  height: var(--ds-spacing-5);
+}
+
+.root[data-kind="count"][data-screen="mobile"][data-size="medium"] {
+  width: var(--ds-spacing-6);
+  height: var(--ds-spacing-6);
+}
+
+.root[data-kind="count"][data-screen="mobile"][data-size="large"] {
+  width: var(--ds-spacing-7);
+  height: var(--ds-spacing-7);
+}
+
+.root[data-kind="dot"] {
+  background: var(--ds-color-error-500);
+  border-style: solid;
+  border-color: var(--ds-color-background-main);
+}
+
+.root[data-kind="dot"][data-size="small"] {
+  width: var(--ds-spacing-1);
+  height: var(--ds-spacing-1);
+  border-width: 0.5px;
+}
+
+.root[data-kind="dot"][data-size="medium"] {
+  width: var(--ds-spacing-2);
+  height: var(--ds-spacing-2);
+  border-width: 1px;
+}
+
+.root[data-kind="dot"][data-size="large"] {
+  width: var(--ds-spacing-3);
+  height: var(--ds-spacing-3);
+  border-width: 1.5px;
+}

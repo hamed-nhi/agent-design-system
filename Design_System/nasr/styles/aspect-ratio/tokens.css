@@ -1,0 +1,36 @@
+/**
+ * Mojavez aspect ratios from Aspect Ratio board frame 2078:77644.
+ * Ratios are board text only; no local Figma variables exist.
+ * No additional ratios are invented.
+ */
+:root {
+  --ds-aspect-ratio-1-1: 1 / 1;
+  --ds-aspect-ratio-2-1: 2 / 1;
+  --ds-aspect-ratio-5-4: 5 / 4;
+  --ds-aspect-ratio-4-5: 4 / 5;
+  --ds-aspect-ratio-8-5: 8 / 5;
+  --ds-aspect-ratio-5-2: 5 / 2;
+  --ds-aspect-ratio-4-3: 4 / 3;
+  --ds-aspect-ratio-3-4: 3 / 4;
+  --ds-aspect-ratio-3-2: 3 / 2;
+  --ds-aspect-ratio-8-3: 8 / 3;
+  --ds-aspect-ratio-2-3: 2 / 3;
+  --ds-aspect-ratio-3-1: 3 / 1;
+  --ds-aspect-ratio-16-10: 16 / 10;
+  --ds-aspect-ratio-10-16: 10 / 16;
+  --ds-aspect-ratio-16-5: 16 / 5;
+  --ds-aspect-ratio-1-618-1: 1.618 / 1;
+  --ds-aspect-ratio-1-1-618: 1 / 1.618;
+  --ds-aspect-ratio-2-1-618: 2 / 1.618;
+  --ds-aspect-ratio-1-618-0-5: 1.618 / 0.5;
+  --ds-aspect-ratio-16-9: 16 / 9;
+  --ds-aspect-ratio-9-16: 9 / 16;
+  --ds-aspect-ratio-9-8: 9 / 8;
+  --ds-aspect-ratio-32-9: 32 / 9;
+  --ds-aspect-ratio-1-2: 1 / 2;
+  --ds-aspect-ratio-4-1: 4 / 1;
+  --ds-aspect-ratio-21-9: 21 / 9;
+  --ds-aspect-ratio-9-21: 9 / 21;
+  --ds-aspect-ratio-6-7: 6 / 7;
+  --ds-aspect-ratio-42-9: 42 / 9;
+}

@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "subject": "Dropdown / DropdownOption", "guidance": "Render DropdownOption within Dropdown, which supplies the option context." },
+    { "subject": "Import alias", "guidance": "Place the source at src/design-system and map @/* to ./src/* so @/design-system imports resolve." },
+    { "subject": "Jalali dates", "guidance": "Include jalaali-js when consuming Nasr's date-picker exports. The Next.js starter already declares it." },
+    { "subject": "Font assets", "guidance": "Preserve assets/fonts relative to styles/typography/font-face.css and confirm redistribution rights before distributing the font." },
+    { "subject": "Global styles", "guidance": "Import styles/index.css once from the app root. Component CSS Modules rely on those global tokens." }
+  ]
+}

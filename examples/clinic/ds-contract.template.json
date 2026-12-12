@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "project": "clinic",
+  "runId": "",
+  "designSystem": "nasr",
+  "planHash": "",
+  "integration": {
+    "installPath": "src/design-system",
+    "entryPoint": "@/design-system",
+    "globalStyles": "@/design-system/styles/index.css",
+    "themeOverridesFile": "styles/theme-overrides.css",
+    "cssImportOrder": ["@/design-system/styles/index.css", "@/design-system/styles/theme-overrides.css"],
+    "aliases": { "@/*": "./src/*" },
+    "dependencies": { "react": "19.3.1", "react-dom": "19.3.1", "jalaali-js": "2.0.1" }
+  },
+  "showcases": [
+    { "id": "patient-queue", "exportName": "PatientQueueBoard", "importPath": "@/design-system/patterns", "states": ["default", "loading", "empty", "error"] },
+    { "id": "time-slot-selector", "exportName": "TimeSlotSelector", "importPath": "@/design-system/patterns", "states": ["default", "loading", "empty", "error"] }
+  ]
+}

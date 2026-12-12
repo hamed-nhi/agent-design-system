@@ -1,0 +1,4 @@
+.mark {
+  margin-inline-start: var(--ds-spacing-1);
+  color: var(--ds-color-error-600);
+}

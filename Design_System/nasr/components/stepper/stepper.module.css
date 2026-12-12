@@ -1,0 +1,203 @@
+.list {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--ds-spacing-2);
+}
+
+.list[data-screen="mobile"] .item {
+  gap: var(--ds-spacing-1);
+}
+
+.track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+  width: 100%;
+  overflow: visible;
+}
+
+.list[data-screen="mobile"] .track {
+  gap: var(--ds-spacing-1);
+}
+
+.connector {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2px;
+  background: var(--ds-color-outline-1);
+}
+
+.item[data-status="completed"] .connector {
+  background: var(--ds-color-background-primary);
+}
+
+.item:last-child .connector {
+  display: none;
+}
+
+.indicator {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-icon-4);
+  height: var(--ds-size-icon-4);
+  border-radius: var(--ds-radius-full);
+  overflow: visible;
+}
+
+.list[data-screen="mobile"] .indicator,
+.standalone[data-screen="mobile"] {
+  width: 24px;
+  height: 24px;
+}
+
+.list[data-appearance="dot"] .indicator,
+.standalone[data-appearance="dot"] {
+  width: 12px;
+  height: 12px;
+}
+
+.list[data-appearance="number"] .item[data-status="upcoming"] .indicator,
+.standalone[data-appearance="number"][data-status="upcoming"] {
+  background: var(--ds-color-background-surface-1);
+  border: 1px solid var(--ds-color-outline-1);
+  color: var(--ds-color-text-on-surface-tertiary);
+}
+
+.list[data-appearance="number"] .item[data-status="current"] .indicator,
+.standalone[data-appearance="number"][data-status="current"] {
+  width: 28px;
+  height: 28px;
+  background: var(--ds-color-background-primary);
+  border: 1px solid var(--ds-color-outline-primary);
+}
+
+.list[data-appearance="number"][data-screen="mobile"] .item[data-status="current"] .indicator,
+.standalone[data-appearance="number"][data-screen="mobile"][data-status="current"] {
+  width: 20px;
+  height: 20px;
+}
+
+.list[data-appearance="number"] .item[data-status="completed"] .indicator,
+.standalone[data-appearance="number"][data-status="completed"] {
+  background: var(--ds-color-layer-primary-12);
+  border: 1px solid var(--ds-color-outline-primary);
+  color: var(--ds-color-text-primary);
+}
+
+.list[data-appearance="dot"] .item[data-status="upcoming"] .indicator,
+.standalone[data-appearance="dot"][data-status="upcoming"] {
+  background: var(--ds-color-background-surface-2);
+  box-shadow: 0 0 0 3px var(--ds-color-background-main);
+}
+
+.list[data-appearance="dot"] .item[data-status="current"] .indicator,
+.standalone[data-appearance="dot"][data-status="current"] {
+  background: var(--ds-color-background-primary);
+}
+
+.list[data-appearance="dot"] .item[data-status="completed"] .indicator,
+.standalone[data-appearance="dot"][data-status="completed"] {
+  background: var(--ds-color-background-primary);
+  box-shadow: 0 0 0 3px var(--ds-color-background-main);
+}
+
+.number,
+.currentDot,
+.check {
+  display: none;
+}
+
+.list[data-appearance="number"] .item[data-status="upcoming"] .number,
+.standalone[data-appearance="number"][data-status="upcoming"] .number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--ds-type-desktop-label-medium-medium);
+}
+
+.list[data-appearance="number"][data-screen="mobile"] .item[data-status="upcoming"] .number,
+.standalone[data-appearance="number"][data-screen="mobile"][data-status="upcoming"] .number {
+  font: var(--ds-type-mobile-label-medium-medium);
+}
+
+.list[data-appearance="number"] .item[data-status="current"] .currentDot,
+.standalone[data-appearance="number"][data-status="current"] .currentDot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-text-on-primary);
+}
+
+.list[data-appearance="number"][data-screen="mobile"] .item[data-status="current"] .currentDot,
+.standalone[data-appearance="number"][data-screen="mobile"][data-status="current"] .currentDot {
+  width: 6px;
+  height: 6px;
+}
+
+.list[data-appearance="number"] .item[data-status="completed"] .check,
+.standalone[data-appearance="number"][data-status="completed"] .check {
+  display: block;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.title,
+.description {
+  font: var(--ds-type-desktop-body-small-medium);
+}
+
+.description {
+  font: var(--ds-type-desktop-body-small);
+}
+
+.title {
+  margin-block-end: -2px;
+}
+
+.list[data-screen="mobile"] .title {
+  font: var(--ds-type-mobile-body-small-medium);
+}
+
+.list[data-screen="mobile"] .description {
+  font: var(--ds-type-mobile-body-small);
+}
+
+.item[data-status="upcoming"] .title,
+.item[data-status="completed"] .title {
+  color: var(--ds-color-text-on-surface);
+}
+
+.item[data-status="upcoming"] .description,
+.item[data-status="completed"] .description {
+  color: var(--ds-color-text-on-surface-tertiary);
+}
+
+.item[data-status="current"] .title {
+  color: var(--ds-color-text-primary);
+}
+
+.item[data-status="current"] .description {
+  color: var(--ds-color-primary-600);
+}

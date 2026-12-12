@@ -1,0 +1,22 @@
+.stack {
+  display: grid;
+  gap: var(--ds-spacing-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+}
+
+.day {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.selected.selected {
+  background-color: var(--ds-color-technology-500);
+  color: var(--ds-color-text-on-primary);
+}

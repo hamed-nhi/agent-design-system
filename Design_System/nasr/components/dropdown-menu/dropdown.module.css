@@ -1,0 +1,142 @@
+.root {
+  position: relative;
+  min-width: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.triggerSlot {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.panel {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + var(--ds-spacing-3));
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  max-width: var(--dropdown-available-width, 100vw);
+  min-width: 0;
+  translate: var(--dropdown-shift-x, 0px) 0;
+  border: 1px solid var(--ds-color-outline-0);
+  border-radius: var(--ds-radius-2);
+  background: var(--ds-color-background-main);
+  /* Figma DROP_SHADOW blur 16 / alpha 0.08; no elevation token in foundations. */
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+.panel[data-screen="mobile"] {
+  width: 306px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.search {
+  padding: var(--ds-spacing-5);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-1);
+  max-height: min(20rem, 50vh);
+  padding-block: var(--ds-spacing-5);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel:has(.search) .list {
+  padding-block-start: 0;
+}
+
+.list:focus {
+  outline: none;
+}
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding-block: var(--ds-spacing-3);
+  padding-inline: var(--ds-spacing-5);
+  border: none;
+  background: transparent;
+  color: var(--ds-color-text-on-surface-secondary);
+  font: var(--ds-type-desktop-body-medium);
+  text-align: start;
+  cursor: pointer;
+}
+
+.item:hover:not([aria-disabled="true"]),
+.item[data-active="true"] {
+  background: var(--ds-color-background-surface-2);
+  color: var(--ds-color-text-on-surface);
+}
+
+.item[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.item[data-selected="true"] {
+  background: var(--ds-color-background-surface-1);
+  color: var(--ds-color-text-on-surface);
+}
+
+.itemLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.itemAccessory {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  max-width: 50%;
+}
+
+.hint {
+  display: none;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  /* Figma VariableID:2078:89583 trunks #8c9197; not in approved semantic tokens. */
+  color: #8c9197;
+  font: var(--ds-type-desktop-label-medium);
+}
+
+.item:hover .hint,
+.item[data-active="true"] .hint {
+  display: inline;
+}
+
+.item[data-selected="true"] .hint {
+  display: none;
+}
+
+.tick {
+  display: inline-flex;
+  width: var(--ds-size-icon-2);
+  height: var(--ds-size-icon-2);
+  color: currentColor;
+}
+
+.tick > * {
+  width: 100%;
+  height: 100%;
+}

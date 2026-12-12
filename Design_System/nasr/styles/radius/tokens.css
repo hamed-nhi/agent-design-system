@@ -1,0 +1,19 @@
+/**
+ * Mojavez radius tokens resolved from local components.
+ *
+ * --ds-radius-0: Badge binds Radius/level0 VariableID:2078:89591 → 2px.
+ *   A duplicate Radius/level0 in Sizes (VariableID:2078:85142) aliases to 4px
+ *   and is not the Badge binding. Production uses the component-bound 2px.
+ * --ds-radius-2: TextField field frame binds Radius/level2 → 8px.
+ * --ds-radius-full: Button filled binds Radius/full → 384px.
+ *
+ * Conflicting Radius board values and external corner collections are omitted.
+ * Local Radius/level1, level3, level4 exist only as aliases to remote
+ * collections and were not observed on Mojavez components; they are not
+ * implemented.
+ */
+:root {
+  --ds-radius-0: 2px;
+  --ds-radius-2: 8px;
+  --ds-radius-full: 384px;
+}

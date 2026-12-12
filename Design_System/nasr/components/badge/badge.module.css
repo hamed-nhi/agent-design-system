@@ -1,0 +1,97 @@
+.badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-spacing-2);
+  max-width: 100%;
+  padding-block: var(--ds-spacing-0);
+  padding-inline: var(--ds-spacing-2);
+  border-radius: var(--ds-radius-0);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.badge[data-screen="desktop"] {
+  font: var(--ds-type-desktop-label-small);
+}
+
+.badge[data-screen="mobile"] {
+  font: var(--ds-type-mobile-label-small);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-icon-0);
+  height: var(--ds-size-icon-0);
+  color: inherit;
+}
+
+.icon > * {
+  width: 100%;
+  height: 100%;
+}
+
+.badge[data-priority="primary"][data-type="error"] {
+  background: var(--ds-color-error-500);
+  color: var(--ds-color-text-on-primary);
+}
+
+.badge[data-priority="primary"][data-type="success"] {
+  background: var(--ds-color-success-500);
+  color: var(--ds-color-text-on-primary);
+}
+
+.badge[data-priority="primary"][data-type="primary"] {
+  background: var(--ds-color-background-primary);
+  color: var(--ds-color-text-on-primary);
+}
+
+.badge[data-priority="primary"][data-type="warning"] {
+  background: var(--ds-color-warning-500);
+  color: var(--ds-color-text-on-primary);
+}
+
+.badge[data-priority="primary"][data-type="inverse"] {
+  background: var(--ds-color-background-inverse);
+  color: var(--ds-color-text-on-primary);
+}
+
+.badge[data-priority="secondary"][data-type="error"],
+.badge[data-priority="text"][data-type="error"] {
+  background: var(--ds-color-error-100);
+  color: var(--ds-color-error-700);
+}
+
+.badge[data-priority="secondary"][data-type="success"],
+.badge[data-priority="text"][data-type="success"] {
+  background: var(--ds-color-success-100);
+  color: var(--ds-color-success-700);
+}
+
+.badge[data-priority="secondary"][data-type="primary"],
+.badge[data-priority="text"][data-type="primary"] {
+  background: var(--ds-color-primary-100);
+  color: var(--ds-color-text-primary);
+}
+
+.badge[data-priority="secondary"][data-type="warning"],
+.badge[data-priority="text"][data-type="warning"] {
+  background: var(--ds-color-warning-100);
+  color: var(--ds-color-warning-900);
+}
+
+.badge[data-priority="secondary"][data-type="inverse"] {
+  background: var(--ds-color-background-surface-2);
+  color: var(--ds-color-text-on-surface-secondary);
+}
+
+/* Figma text + inverse uses Warning/100, not Neutral/100. Kept as authored. */
+.badge[data-priority="text"][data-type="inverse"] {
+  background: var(--ds-color-warning-100);
+  color: var(--ds-color-text-on-surface-secondary);
+}

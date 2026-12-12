@@ -1,0 +1,707 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design system plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "project",
+    "designSystem",
+    "inputs",
+    "requirements",
+    "conflicts",
+    "items",
+    "approval"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "enum": [
+              3,
+              4
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "foundation"
+        ],
+        "properties": {
+          "project": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slug",
+              "displayName",
+              "subtitle"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){0,55}$"
+              },
+              "displayName": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "subtitle": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "project": {
+            "type": "string",
+            "pattern": "^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){0,55}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": 4
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "coverageMatrix"
+        ],
+        "properties": {
+          "discoverySummary": {
+            "required": [
+              "usageGuidelines"
+            ],
+            "properties": {
+              "appShell": {
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    }
+  ],
+  "if": {
+    "properties": {
+      "schemaVersion": {
+        "enum": [
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "strategy",
+      "discoverySummary",
+      "themeOverrides"
+    ],
+    "properties": {
+      "inputs": {
+        "type": "object",
+        "required": [
+          "productBrief"
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "inputs": {
+        "type": "object",
+        "required": [
+          "prd"
+        ]
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "project": {},
+    "foundation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "accent",
+        "surface",
+        "border",
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "heading",
+        "body",
+        "caption",
+        "spacing"
+      ],
+      "properties": {
+        "primary": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "border": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "neutral": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "info": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "success": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "warning": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "danger": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "heading": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "body": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "caption": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        },
+        "spacing": {
+          "type": "string",
+          "pattern": "^--[a-zA-Z0-9_-]+$"
+        }
+      }
+    },
+    "designSystem": {
+      "enum": [
+        "nasr",
+        null
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prd": {
+          "$ref": "#/$defs/text"
+        },
+        "backlog": {
+          "$ref": "#/$defs/text"
+        },
+        "shapePitch": {
+          "$ref": "#/$defs/text"
+        },
+        "productBrief": {
+          "$ref": "#/$defs/text"
+        },
+        "supplementary": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "strategy": {
+      "enum": [
+        "reuse",
+        "theme-and-extend",
+        "build-new"
+      ]
+    },
+    "designPrinciples": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "decision",
+          "source"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "pattern": "^(?!.*(?:گالری|نمونه|آزمون|تست|حالت خطا|حالت بارگذاری|نمایش داده شو|[Gg][Aa][Ll][Ll][Ee][Rr][Yy]|[Ss][Hh][Oo][Ww][Cc][Aa][Ss][Ee]|[Tt][Ee][Ss][Tt]|[Vv][Ee][Rr][Ii][Ff][Ii][Cc][Aa][Tt][Ii][Oo][Nn]))\\s*[^\\s.!?؟]+(?:\\s+[^\\s.!?؟]+){0,14}[.!؟]?\\s*$",
+            "description": "One concise decision-guiding decision, at most 15 words; no gallery, sample, test, or verification language."
+          },
+          "source": {
+            "$ref": "#/$defs/text"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "pattern": "^(?!.*(?:گالری|نمونه|آزمون|تست|حالت خطا|حالت بارگذاری|نمایش داده شو|[Gg][Aa][Ll][Ll][Ee][Rr][Yy]|[Ss][Hh][Oo][Ww][Cc][Aa][Ss][Ee]|[Tt][Ee][Ss][Tt]|[Vv][Ee][Rr][Ii][Ff][Ii][Cc][Aa][Tt][Ii][Oo][Nn]))\\s*[^\\s.!?؟]+(?:\\s+[^\\s.!?؟]+){0,4}[.!؟]?\\s*$",
+            "description": "One concise decision-guiding title, at most 5 words; no gallery, sample, test, or verification language."
+          }
+        }
+      }
+    },
+    "discoverySummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "palette",
+        "themeMode",
+        "appShell",
+        "density",
+        "visualTone",
+        "followUps"
+      ],
+      "properties": {
+        "palette": {
+          "$ref": "#/$defs/text"
+        },
+        "themeMode": {
+          "enum": [
+            "light",
+            "dark",
+            "dual"
+          ]
+        },
+        "appShell": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "showcaseId",
+                "previews"
+              ],
+              "properties": {
+                "showcaseId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                },
+                "previews": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "layout",
+                      "footer",
+                      "collapsible"
+                    ],
+                    "properties": {
+                      "label": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "layout": {
+                        "enum": [
+                          "sidebar",
+                          "top"
+                        ]
+                      },
+                      "footer": {
+                        "type": "boolean"
+                      },
+                      "collapsible": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "typographySpecimens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "sample"
+            ],
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "sample": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "usageGuidelines": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "do",
+              "avoid"
+            ],
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "do": {
+                "$ref": "#/$defs/text"
+              },
+              "avoid": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "density": {
+          "$ref": "#/$defs/text"
+        },
+        "visualTone": {
+          "$ref": "#/$defs/text"
+        },
+        "followUps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question",
+              "answer"
+            ],
+            "properties": {
+              "question": {
+                "$ref": "#/$defs/text"
+              },
+              "answer": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    },
+    "darkThemeOverrides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["token", "value", "reason"],
+        "properties": {
+          "token": {"type": "string", "pattern": "^--[a-zA-Z][a-zA-Z0-9_-]*$"},
+          "value": {"$ref": "#/$defs/text"},
+          "reason": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "themeOverrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "value",
+          "reason"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^--[a-zA-Z][a-zA-Z0-9_-]*$"
+          },
+          "value": {
+            "$ref": "#/$defs/text"
+          },
+          "reason": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "description": {
+            "$ref": "#/$defs/text"
+          },
+          "sources": {
+            "$ref": "#/$defs/nonEmptyList"
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "sources",
+          "resolution"
+        ],
+        "properties": {
+          "description": {
+            "$ref": "#/$defs/text"
+          },
+          "sources": {
+            "$ref": "#/$defs/nonEmptyList"
+          },
+          "resolution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "tier",
+          "requirementIds",
+          "nasrExports",
+          "approach",
+          "states"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "component",
+              "pattern"
+            ]
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "tier": {
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          },
+          "requirementIds": {
+            "$ref": "#/$defs/nonEmptyList"
+          },
+          "nasrExports": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "approach": {
+            "$ref": "#/$defs/text"
+          },
+          "states": {
+            "type": "array",
+            "uniqueItems": true,
+            "contains": {
+              "const": "default"
+            },
+            "items": {
+              "enum": [
+                "default",
+                "loading",
+                "empty",
+                "error"
+              ]
+            }
+          },
+          "viewport": {
+            "enum": [
+              "desktop",
+              "mobile"
+            ]
+          },
+          "theme": {
+            "enum": ["light", "dark"]
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "approvedAt",
+        "planHash"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "approvedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "planHash": {
+          "description": "Lowercase SHA-256 of canonical JSON for the complete plan excluding the approval property. Sort object keys recursively, preserve array order and hash the UTF-8 bytes without a trailing newline.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approvedAt": {
+            "type": "string"
+          },
+          "planHash": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "approvedAt": {
+            "type": "null"
+          },
+          "planHash": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "coverageMatrix": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirementId",
+          "briefRef",
+          "need",
+          "coveredBy"
+        ],
+        "properties": {
+          "requirementId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "briefRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "need": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coveredBy": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "nonEmptyList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    }
+  }
+}

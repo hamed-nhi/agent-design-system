@@ -1,0 +1,25 @@
+/**
+ * Mojavez icon size foundations. Public glyph export is license-gated.
+ *
+ * Icon/level0–4: local Sizes collection VariableCollectionId:2078:50811.
+ * Resolved numeric values are used; remote alias names are not reproduced.
+ * External icon-size collections are omitted.
+ *
+ * Icon/level0 observed on Badge (12). Icon/level2 observed on Button and
+ * TextField (20).
+ *
+ * level5–8: Sizes board frame 2078:77532 only. No local Icon/level* variable.
+ */
+:root {
+  --ds-size-icon-0: 12px;
+  --ds-size-icon-1: 16px;
+  --ds-size-icon-2: 20px;
+  --ds-size-icon-3: 24px;
+  --ds-size-icon-4: 32px;
+
+  /* Documentation-derived from Sizes board 2078:77532; not local Icon/level* variables. */
+  --ds-size-icon-5: 36px;
+  --ds-size-icon-6: 40px;
+  --ds-size-icon-7: 48px;
+  --ds-size-icon-8: 64px;
+}

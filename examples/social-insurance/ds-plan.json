@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "project": "social-insurance",
+  "designSystem": "nasr",
+  "strategy": "theme-and-extend",
+  "inputs": {
+    "productBrief": "examples/social-insurance-product-brief.md",
+    "supplementary": [
+      "examples/social-insurance-pm-discovery.md"
+    ]
+  },
+  "discoverySummary": {
+    "palette": "آبی تیرهٔ نهادی",
+    "themeMode": "light",
+    "appShell": "منوی بالا",
+    "density": "متعادل",
+    "visualTone": "گوشه‌های ملایم",
+    "followUps": [
+      {
+        "question": "ماه مشکوک حذف شود؟",
+        "answer": "با برچسب نیازمند بررسی و فیلتر مستقل نمایش داده شود."
+      },
+      {
+        "question": "در توقف رسیدگی چه چیزی نمایش داده شود؟",
+        "answer": "گام جاری و اقدام بعدی با توضیح بازشدنی."
+      },
+      {
+        "question": "مدرک اختیاری مانع ادامه است؟",
+        "answer": "خیر. فقط آمادگی مدارک ضروری برای پیش‌نمایش لازم است."
+      }
+    ]
+  },
+  "themeOverrides": [
+    {
+      "token": "--ds-color-primary-50",
+      "value": "#edf4fb",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-100",
+      "value": "#d9e8f7",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-200",
+      "value": "#b9d1ea",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-300",
+      "value": "#92b4d7",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-400",
+      "value": "#658fbb",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-500",
+      "value": "#285580",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-600",
+      "value": "#23496f",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-700",
+      "value": "#1b3c5d",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-800",
+      "value": "#152e49",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    },
+    {
+      "token": "--ds-color-primary-900",
+      "value": "#0f2338",
+      "reason": "هماهنگی درجهٔ رنگ با پالت روشن آبی نهادی"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "insurance-history",
+      "description": "فیلتر سال و مغایرت با مکانیسم استاندارد و اعلام تعداد نتایج",
+      "sources": [
+        "Product Brief § الگوی سوابق بیمه",
+        "مصاحبه § پرسش 1"
+      ]
+    },
+    {
+      "id": "claim-timeline",
+      "description": "گام جاری و توضیح بازشدنی برای هر مرحله",
+      "sources": [
+        "Product Brief § الگوی پیگیری رسیدگی",
+        "مصاحبه § پرسش 2"
+      ]
+    },
+    {
+      "id": "document-readiness",
+      "description": "تأیید آمادگی موارد ضروری پیش از پیش‌نمایش، بدون دریافت فایل",
+      "sources": [
+        "Product Brief § الگوی آمادگی مدارک",
+        "مصاحبه § پرسش 3"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "items": [
+    {
+      "id": "insurance-history",
+      "kind": "pattern",
+      "name": "سوابق بیمه",
+      "tier": 1,
+      "requirementIds": [
+        "insurance-history"
+      ],
+      "nasrExports": [
+        "Table",
+        "Badge",
+        "Checkbox"
+      ],
+      "approach": "فیلتر سال و مغایرت با مکانیسم استاندارد و اعلام تعداد نتایج",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "claim-timeline",
+      "kind": "pattern",
+      "name": "پیگیری رسیدگی",
+      "tier": 1,
+      "requirementIds": [
+        "claim-timeline"
+      ],
+      "nasrExports": [
+        "Badge"
+      ],
+      "approach": "گام جاری و توضیح بازشدنی برای هر مرحله",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    },
+    {
+      "id": "document-readiness",
+      "kind": "pattern",
+      "name": "آمادگی مدارک",
+      "tier": 2,
+      "requirementIds": [
+        "document-readiness"
+      ],
+      "nasrExports": [
+        "Checkbox",
+        "Button",
+        "Badge"
+      ],
+      "approach": "تأیید آمادگی موارد ضروری پیش از پیش‌نمایش، بدون دریافت فایل",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ]
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "approvedAt": null,
+    "planHash": null
+  }
+}

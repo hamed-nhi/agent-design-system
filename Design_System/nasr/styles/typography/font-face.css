@@ -1,0 +1,28 @@
+/**
+ * Variable webfont for Mojavez typography tokens.
+ *
+ * CSS family name matches Figma local text styles: IRANSansXVF.
+ * Production file: src/design-system/assets/fonts/iransansx/IRANSansXV.woff2
+ * (package path Variable/webfont/IRANSansXV.woff2).
+ *
+ * OpenType typographic family inside this WOFF2 is IRANSansX (name ID 16).
+ * The desktop variable TTF uses IRANSansXVF. Both are version 3.000 of the
+ * same variable font (wght + DOTS, gvar present). CSS aliases the webfont
+ * to the Figma family name; the TTF is not shipped.
+ *
+ * Axes from WOFF2 fvar:
+ *   wght 100–1000 (default 100)
+ *   DOTS 0–8 (default 0)
+ *
+ * font-weight drives wght. DOTS is pinned on the face to Figma's DOTS=0
+ * so element-level font-variation-settings is not required and cannot
+ * override font-weight.
+ */
+@font-face {
+  font-family: "IRANSansXVF";
+  src: url("../../assets/fonts/iransansx/IRANSansXV.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  font-variation-settings: "DOTS" 0;
+}

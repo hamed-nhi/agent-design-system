@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "project": "licensing",
+  "designSystem": "nasr",
+  "inputs": { "prd": "examples/licensing-prd.md", "backlog": "examples/licensing/backlog.md" },
+  "requirements": [
+    { "id": "queue", "description": "نشان وضعیت و صف با فیلتر وضعیت", "sources": ["PRD § صف بررسی"] },
+    { "id": "referral", "description": "انتخاب گروهی و نمایش نتیجهٔ ارجاع", "sources": ["PRD § ارجاع گروهی", "Backlog § یادداشت تکمیلی نمونه"] }
+  ],
+  "conflicts": [
+    {
+      "description": "بک‌لاگ پیشنهاد می‌کند پس از ارجاع همهٔ انتخاب‌ها پاک شوند.",
+      "sources": ["PRD § ارجاع گروهی", "Backlog § یادداشت تکمیلی نمونه"],
+      "resolution": "در این آزمون، رفتار PRD مبناست و درخواست‌های ناموفق انتخاب‌شده باقی می‌مانند."
+    }
+  ],
+  "items": [
+    { "id": "queue-table", "kind": "pattern", "name": "جدول فیلترپذیر صف", "tier": 1, "requirementIds": ["queue"], "nasrExports": ["Table", "Badge", "Button"], "approach": "ترکیب جدول و دکمهٔ فیلتر با نشان وضعیت نصر", "states": ["default", "loading", "empty", "error"] },
+    { "id": "bulk-referral", "kind": "pattern", "name": "ارجاع گروهی", "tier": 2, "requirementIds": ["referral"], "nasrExports": ["Checkbox", "Button"], "approach": "نمایش نتیجه و نگه داشتن درخواست‌های ناموفق", "states": ["default", "loading", "empty", "error"] }
+  ],
+  "approval": { "status": "pending", "approvedAt": null, "planHash": null }
+}

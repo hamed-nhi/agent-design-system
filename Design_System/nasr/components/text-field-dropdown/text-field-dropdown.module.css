@@ -1,0 +1,7 @@
+.root {
+  width: 100%;
+}
+
+.root > :first-child {
+  width: 100%;
+}

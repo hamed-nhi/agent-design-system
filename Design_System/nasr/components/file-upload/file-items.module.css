@@ -1,0 +1,27 @@
+.root {
+  --file-items-gap: 7px;
+
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+}
+
+.root[data-layout="vertical"] {
+  flex-direction: column;
+  gap: var(--file-items-gap);
+}
+
+.root[data-layout="vertical"] > * + * {
+  border-block-start: 1px solid var(--ds-color-outline-0);
+}
+
+.root[data-layout="horizontal"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-3);
+}
+
+.root[data-layout="horizontal"] > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}

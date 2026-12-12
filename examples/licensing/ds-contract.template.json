@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "project": "licensing",
+  "runId": "",
+  "designSystem": "nasr",
+  "planHash": "",
+  "integration": {
+    "installPath": "src/design-system",
+    "entryPoint": "@/design-system",
+    "globalStyles": "@/design-system/styles/index.css",
+    "aliases": { "@/*": "./src/*" },
+    "dependencies": { "react": "19.3.1", "react-dom": "19.3.1", "jalaali-js": "2.0.1" }
+  },
+  "showcases": [
+    { "id": "queue-table", "exportName": "QueueTable", "importPath": "@/design-system/patterns", "states": ["default", "loading", "empty", "error"] },
+    { "id": "bulk-referral", "exportName": "BulkReferral", "importPath": "@/design-system/patterns", "states": ["default", "loading", "empty", "error"] }
+  ]
+}

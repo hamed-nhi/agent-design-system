@@ -1,0 +1,33 @@
+@import "./color/index.css";
+@import "./typography/index.css";
+@import "./spacing/index.css";
+@import "./sizes/index.css";
+@import "./radius/index.css";
+@import "./grid-system/index.css";
+@import "./aspect-ratio/index.css";
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-color-outline-2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: var(--ds-spacing-3);
+  height: var(--ds-spacing-3);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--ds-radius-2);
+  background: var(--ds-color-outline-2);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-color-outline-3);
+  background-clip: padding-box;
+}
