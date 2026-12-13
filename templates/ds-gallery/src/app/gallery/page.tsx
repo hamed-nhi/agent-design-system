@@ -199,7 +199,7 @@ export default function Gallery() {
       </section>
       <section id="patterns"><h2>{layers[3][1]}</h2>
         <Dropdown trigger={<Button appearance="outlined">رفتن به یک الگو <span aria-hidden>▾</span></Button>}>{patterns.map(({id,title})=><DropdownOption key={id} onClick={()=>jump(id+"-title")}>{title}</DropdownOption>)}</Dropdown>
-        {patterns.map(item=><ShowcaseFrame key={item.id} {...item} theme={(identity.itemThemes as Record<string,"light"|"dark">)[item.id] ?? item.theme} viewport={(identity.viewports as Record<string,"desktop"|"mobile">)[item.id] ?? item.viewport}/>)}
+        {patterns.map(item=><ShowcaseFrame key={item.id} {...item} pageTheme={theme} allowThemePreview={identity.themeMode === "dual"} recommendedTheme={(identity.itemThemes as Record<string,"light"|"dark">)[item.id] ?? item.theme} viewport={(identity.viewports as Record<string,"desktop"|"mobile">)[item.id] ?? item.viewport}/>)}
       </section>
       <section id="guidelines"><h2>{layers[4][1]}</h2>
         {[...guidance, ...(identity.usageGuidelines as {title:string; do:string; avoid:string}[])

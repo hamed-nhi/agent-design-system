@@ -299,7 +299,18 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
       await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
       await navigate(origin+"/gallery");
       await delay(500);
-      await send("Runtime.evaluate", {expression: `document.querySelectorAll('[data-theme]').forEach(node => node.setAttribute('data-theme', ${JSON.stringify(theme)}))`});
+      await send("Runtime.evaluate", {awaitPromise: true, expression: `(async () => {
+        const target = ${JSON.stringify(theme)};
+        const label = target === 'dark' ? 'حالت تیره' : 'حالت روشن';
+        const btn = [...document.querySelectorAll('[role="group"][aria-label="حالت نمایش"] button')].find(el => el.innerText.trim() === label);
+        if (btn) {
+          btn.click();
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        } else {
+          const shell = document.querySelector('[data-theme]');
+          if (shell) shell.setAttribute('data-theme', target);
+        }
+      })()`});
       let measurement;
       for (let attempt=0;attempt<35;attempt++) {
         const result = await send("Runtime.evaluate",{returnByValue:true,expression:`(() => {
@@ -547,10 +558,13 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
             .some(node => { const box = node.getBoundingClientRect(); const css = getComputedStyle(node); return box.width > 0 && box.height > 0 && css.visibility !== 'hidden' && css.display !== 'none'; });
           if (state.hidden || text.length < 15 || !semantic) failures.push('State has no meaningful visible content: ' + item.id + '/' + name);
         }
+        const mismatchedThemes = [...document.querySelectorAll('[data-ds-state-content][data-theme]')]
+          .filter(node => node.getAttribute('data-theme') !== ${JSON.stringify(theme)})
+          .map(node => node.closest('[data-ds-showcase]')?.dataset.dsShowcase ?? 'unknown');
+        if (mismatchedThemes.length) failures.push('Mismatched per-card theme override active by default (' + ${JSON.stringify(theme)} + '): ' + [...new Set(mismatchedThemes)].join(', '));
         return failures;
       })()`});
       failures.push(...(dynamic.result?.value ?? [`Could not inspect rendered gallery content at ${width}px`]));
-      await send("Runtime.evaluate", {expression: `document.querySelectorAll('[data-theme]').forEach(node => node.setAttribute('data-theme', ${JSON.stringify(theme)}))`});
       await auditAccessibility("all-states");
     }
     }
