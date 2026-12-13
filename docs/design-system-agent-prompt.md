@@ -96,7 +96,8 @@ Every PM answer and resolved conflict **must** materialize in concrete downstrea
 - **Deduplicate Against Universal Core Guidelines:** The gallery always renders two universal core guidelines: «سلسله‌مراتب دکمه‌ها» and «وضعیت و بازخورد» (which already covers not relying solely on color). Do **NOT** generate a dynamic `usageGuidelines` entry that repeats "تکیه صرف بر رنگ" or button hierarchy; instead surface distinct, project-specific rules (e.g., safety lock clarity, unknown-time transparency, outdoor/night readability).
 
 ### B. Binding Gallery, RTL & Mobile (`390px`) Quality Rules
-- **Five Gallery Sections in Exact Order:**
+- **Standard Scope Map + Five Gallery Sections in Exact Order:**
+  0. Standard Design System scope & agent coverage map (`scope`) — transparently contrasting the 7 industry-standard layers of a software Design System, the visually highlighted items actually covered by this agent, and what remains out of scope.
   1. Product identity & design principles (`principles`) — with short version badge and real approval status/date from the validated plan; keep run ID and approval hash inside the collapsed technical disclosure.
   2. Foundations (`foundation`) — visual color roles, typography samples (with BiDi-safe specimens aligned at inline-start under their labels), and labeled spacing, radius, elevation, and responsive grid scales; keep raw CSS tokens, hex codes, and measured contrast ratios in the collapsed technical disclosure.
   3. Primitives (`primitives`) — control hierarchy, inputs (focus & error), dropdowns, toast feedback, RTL pagination, inline alerts, tabs, dialog, Jalali date-picker, semantic status badges, and the **single** `AppShell` showcase rendered from `discoverySummary.appShell` (never add a duplicate authored shell showcase).

@@ -8,7 +8,84 @@ import { showcases } from "./showcases";
 import styles from "./gallery.module.css";
 export type {Showcase} from "./ShowcaseFrame";
 
-const layers = [["principles","اصول و هویت محصول"],["foundation","پایه‌ها و توکن‌ها"],["primitives","اجزای پایه"],["patterns","الگوها و سناریوهای محصول"],["guidelines","راهنمای مصرف"]] as const;
+const layers = [["scope","چارچوب و پوشش دیزاین‌سیستم"],["principles","اصول و هویت محصول"],["foundation","پایه‌ها و توکن‌ها"],["primitives","اجزای پایه"],["patterns","الگوها و سناریوهای محصول"],["guidelines","راهنمای مصرف"]] as const;
+const standardLayers: {title: string; status: string; tone: "success" | "info" | "neutral"; summary: string}[] = [
+  {title:"۱. کشف نیاز و هم‌راستایی محصول", status:"پوشش کامل", tone:"success", summary:"استخراج نیازهای UI، حل تعارض اسناد و مصاحبهٔ بی‌طرف با مدیر محصول."},
+  {title:"۲. اصول طراحی و هویت برند", status:"پوشش نسبی", tone:"info", summary:"اصول طراحی و هویت نام/زیرعنوان پوشش داده می‌شود؛ طراحی لوگو و تصویرسازی بیرون از این ایجنت است."},
+  {title:"۳. پایه‌ها و توکن‌های طراحی", status:"پوشش نسبی", tone:"info", summary:"رنگ، تم، تایپوگرافی، فاصله، گردی، سایه و شبکه پوشش داده می‌شود؛ توکن‌های حرکت و انیمیشن در این نسخه نیستند."},
+  {title:"۴. اجزای پایه، پوسته و دسترس‌پذیری", status:"پوشش کامل", tone:"success", summary:"۳۴ کامپوننت نصر، پوستهٔ AppShell، RTL بومی و آزمون خودکار WCAG 2.1 AA."},
+  {title:"۵. الگوهای ترکیبی و حالت‌های مرزی", status:"پوشش کامل", tone:"success", summary:"الگوهای عمومی React/TS با پوشش حالت‌های عادی، بارگذاری، خالی و خطا و انطباق موبایل ۳۹۰px."},
+  {title:"۶. راهنمای مصرف و قرارداد فنی", status:"پوشش کامل", tone:"success", summary:"کارت‌های باید/نباید، ds-contract.json، USAGE.md و decisions-log.md."},
+  {title:"۷. حاکمیت، کنترل کیفیت و تحویل", status:"پوشش نسبی", tone:"info", summary:"حاکمیت سه‌سطحی، قفل هش، ۶ گیت خودکار و بسته‌بندی ZIP پوشش داده می‌شود؛ همگام‌سازی Figma و پایش مصرف بیرون دامنه است."},
+];
+const agentCoverage: {title: string; items: string[]; why: string}[] = [
+  {
+    title:"۱. کشف نیاز، کاتالوگ و مصاحبه با PM",
+    items:[
+      "ممیزی سه‌بخشی اسناد ورودی (قطعی‌شده، غایب، مبهم یا متعارض) پیش از طرح سؤال.",
+      "کشف پویای کامپوننت‌ها، توکن‌ها، اسکیماها و اسکریپت‌های کاتالوگ نصر بدون ثابت‌نویسی.",
+      "استخراج صرفاً نیازهای مؤثر بر UI و ثبت صریح تعارض میان اسناد در conflicts (همراه با مسدودکردن تأیید پیش از حل).",
+      "مصاحبهٔ دومرحله‌ای بی‌طرف روی ۸ محور از جمله تم روشن/تیره/دوگانه، اولویت موبایل/دسکتاپ هر نقش، پالت، پوسته، تراکم و هندسه.",
+      "تعیین استراتژی اجرا (Reuse یا Theme & Extend؛ و ثبت شکاف در صورت نیاز به Build New).",
+    ],
+    why:"بریف معمولاً دربارهٔ ظاهر، تم و چیدمان سکوت می‌کند؛ ایجنت نباید حدس بزند، سلیقه تحمیل کند یا قابلیت خارج از سند بسازد.",
+  },
+  {
+    title:"۲. اصول طراحی و هویت محصول",
+    items:[
+      "تزریق پویای نام و زیرعنوان محصول در کل گالری و پوسته برای جلوگیری از نشت عنوان قالب پایه.",
+      "تدوین ۳ تا ۴ اصل طراحی مستند به بریف یا مصاحبه با لحن رسمی یکدست.",
+      "نمایش نسخه، وضعیت و تاریخ تأیید برنامه در هدر و ثبت شناسهٔ اجرا و هش در مشخصات فنی.",
+    ],
+    why:"وقتی ایجنت UI/UX یا طراح بین دو گزینه مردد می‌شود، معیار تصمیم‌گیری روشن و هم‌راستا با محصول دارد.",
+  },
+  {
+    title:"۳. پایه‌ها و توکن‌ها",
+    items:[
+      "پالت نقش‌محور (اصلی، تأکید، سطح، مرز، خنثی، متن اصلی/فرعی و ۴ طیف معنایی ملایم و پررنگ).",
+      "تایپوگرافی یکپارچه با نمونه‌های BiDi-ایمن (LTR/عددی)، تراکم و مقیاس‌های فاصله، گردی، سایه و شبکه.",
+      "پشتیبانی کامل تم روشن، تیره و دوگانه با تولید theme-overrides.css (و استخراج خودکار outlineهای تیره) و خروجی DTCG.",
+      "بخش بازشوندهٔ مشخصات فنی و سنجش نسبت کنتراست AA برای خلوت ماندن نمای مدیر محصول.",
+    ],
+    why:"هر محصول بدون دست‌کاری سورس کامپوننت‌های نصر هویت بصری اختصاصی و قابل نگهداری می‌گیرد.",
+  },
+  {
+    title:"۴. اجزای پایه و پوسته",
+    items:[
+      "۳۴ کامپوننت استاندارد نصر: دکمه‌ها، فیلدها، چک‌باکس، فهرست بازشو، هشدار، اعلان موقت، نشان وضعیت، صفحه‌بندی RTL با فلش بیرونی، تب، پنجرهٔ گفت‌وگو و تاریخ‌گیر شمسی.",
+      "پوستهٔ واحد و پارامتریک AppShell (منوی کناری یا بالایی، حالت موبایل و فوتر اختیاری).",
+      "بهداشت کامل کنترل‌ها: ممنوعیت تگ خام HTML، رنگ ثابت و جهت فیزیکی در فایل‌های تألیفی.",
+    ],
+    why:"تمام صفحات محصول روی یک قاب ثابت و با کنترل‌های هم‌قد، تراز و استاندارد ساخته می‌شوند.",
+  },
+  {
+    title:"۵. الگوهای ترکیبی قابل استفادهٔ مجدد",
+    items:[
+      "الگوهای پرکاربرد محصول با React/TypeScript و CSS Modules و API عمومی مستقل از دامنه.",
+      "تزریق متن و دادهٔ واقعی محصول فقط در فایل نمونه‌های گالری (showcases.tsx).",
+      "پوشش ۴ حالت عادی، بارگذاری، خالی و خطا با سوییچر، نمای مقایسهٔ کنار هم، انطباق موبایل ۳۹۰px و پیروی یکدست از تم سراسری.",
+    ],
+    why:"دکمه و فیلد تکی کافی نیست؛ ایجنت UI/UX به الگوهای آماده، عمومی و آزموده‌شده در حالت‌های مرزی نیاز دارد.",
+  },
+  {
+    title:"۶. راهنمای مصرف و قرارداد تحویل",
+    items:[
+      "کارت‌های بصری «باید / نباید» شامل قواعد پایه و قواعد اختصاصی غیرتکراری محصول با فعل جمع محترمانه.",
+      "قرارداد ماشینی ds-contract.json (مسیر نصب، alias، وابستگی‌ها، ترتیب CSS، فایل DTCG و exports عمومی).",
+      "مستندات USAGE.md، decisions-log.md و اسکریپت install-design-system.mjs با حفظ custom-overrides.css مصرف‌کننده.",
+    ],
+    why:"ایجنت بعدی نام کامپوننت‌ها و ورودی‌ها را حدس نمی‌زند و بسته بدون خطا نصب و به‌روزرسانی می‌شود.",
+  },
+  {
+    title:"۷. حاکمیت، کنترل کیفیت و تحویل ZIP",
+    items:[
+      "حاکمیت سه‌سطحی (Tier 1 خودکار؛ Tier 2 و Tier 3 نیازمند تأیید صریح) و قفل هش SHA-256 برنامه.",
+      "۶ گیت خودکار: محتوا و مرز کنترل‌های ۳۹۰px، پوسته و Pagination RTL، کنتراست AA، eslint --max-warnings=0، axe-core و سلامت هش سورس.",
+      "بسته‌بندی ZIP نسخه‌دار (design-system/ و nasr-app/) و آزمون نصب/بیلد/رندر مستقل (verify-consumer-handoff.mjs).",
+    ],
+    why:"هیچ کدی بدون تأیید PM ساخته نمی‌شود و سلامت مصرف بسته در پروژهٔ مستقل پیش از تحویل اثبات می‌گردد.",
+  },
+];
 const colors = {primary:"رنگ اصلی", accent:"تأکید",surface:"سطح",border:"مرز",neutral:"خنثی",info:"اطلاع",success:"موفقیت",warning:"هشدار",danger:"خطر",foreground:"متن اصلی",secondaryText:"متن فرعی",strongSuccess:"موفقیت پررنگ",strongWarning:"هشدار پررنگ",strongDanger:"خطر پررنگ"};
 const typeScale = {heading:"عنوان",body:"متن اصلی",caption:"توضیح کوتاه"};
 const typeSamples = {heading:identity.displayName,body:identity.subtitle,caption:"آخرین به‌روزرسانی"};
@@ -55,7 +132,7 @@ function entries<K extends string,V>(map:Record<K,V>){return Object.entries(map)
 function jump(id:string){window.location.hash=id;}
 export default function Gallery() {
   const [theme,setTheme] = useState<"light" | "dark">(identity.themeMode === "dark" ? "dark" : "light");
-  const [active,setActive]=useState<string>("principles");
+  const [active,setActive]=useState<string>("scope");
   const [page,setPage]=useState(1);
   const [selection,setSelection]=useState("همه");
   const [tab,setTab]=useState(0);
@@ -96,13 +173,42 @@ export default function Gallery() {
           <time dateTime={identity.revision.approvedAt} data-approval-status={identity.revision.status}>{new Intl.DateTimeFormat("fa-IR", {dateStyle:"medium",timeZone:"Asia/Tehran"}).format(new Date(identity.revision.approvedAt))}</time>
         </div>
       </header>
-      <section id="principles"><h2>{layers[0][1]}</h2>
+      <section id="scope"><h2>{layers[0][1]}</h2>
+        <div className={styles.card}>
+          <h3>یک دیزاین‌سیستم استاندارد نرم‌افزاری شامل چیست؟</h3>
+          <p className={styles.scopeLead}>برای شفافیت و ارزیابی بی‌طرفانه، ۷ لایهٔ استاندارد یک دیزاین‌سیستم نرم‌افزاری و سطح پوشش واقعی این ایجنت در کنار هم آمده‌اند:</p>
+          <div className={styles.standardGrid}>
+            {standardLayers.map(({title,status,tone,summary})=><div className={styles.standardItem} key={title}>
+              <div className={styles.standardHead}><strong>{title}</strong><StatusBadge tone={tone}>{status}</StatusBadge></div>
+              <p>{summary}</p>
+            </div>)}
+          </div>
+        </div>
+        <div className={styles.card}>
+          <div className={styles.coverageBanner}>
+            <h3>موارد پوشش‌داده‌شده در این ایجنت</h3>
+            <p>کارت‌های برجستهٔ زیر دقیقاً نشان می‌دهند در این خروجی چه قابلیت‌هایی به‌صورت عملی تولید و اعتبارسنجی می‌شوند و دلیل وجود هر بخش چیست:</p>
+          </div>
+          <div className={styles.coverageList}>
+            {agentCoverage.map(({title,items,why})=><div className={styles.coverageRow} key={title}>
+              <div className={styles.coverageTitle}><strong>{title}</strong></div>
+              <ul>{items.map(point=><li key={point}>{point}</li>)}</ul>
+              <div className={styles.coverageWhy}><strong>چرا این بخش؟</strong><p>{why}</p></div>
+            </div>)}
+          </div>
+          <div className={styles.outOfScope}>
+            <strong>موارد خارج از دامنهٔ این ایجنت (مراحل بعد)</strong>
+            <p>همگام‌سازی فایل‌های Figma و ابزارهای گرافیکی، طراحی لوگو و تصویرسازی، توکن‌های حرکت/انیمیشن و صوت، پیاده‌سازی مسیر Build New خارج از کاتالوگ نصر، طراحی صفحات نهایی محصول، اتصال API/IAM واقعی، آزمون صفحه‌خوان واقعی و پایش پذیرش (Adoption Analytics).</p>
+          </div>
+        </div>
+      </section>
+      <section id="principles"><h2>{layers[1][1]}</h2>
         <div className={styles.card}>
           {identity.principles.length ? <ul className={styles.principles}>{(identity.principles as {title:string;decision:string;source:string}[]).map(({title,decision,source})=>
             <li key={decision}><strong>{title}: </strong>{decision}<small>{source}</small></li>)}</ul> : <p>اصول طراحی در برنامهٔ این نسخه ثبت نشده‌اند.</p>}
         </div>
       </section>
-      <section id="foundation"><h2>{layers[1][1]}</h2>
+      <section id="foundation"><h2>{layers[2][1]}</h2>
         <div className={styles.card}><h3>پالت رنگ و نقش کاربردی</h3><div className={styles.palette}>
           {entries(colors).map(([role,label])=><div key={role}><span aria-hidden className={styles.chip} style={{backgroundColor:"var("+values[role].token+")"}}/>
             <strong>{label}</strong></div>)}
@@ -162,7 +268,7 @@ export default function Gallery() {
           <p>حداقل نسبت برای متن معمولی در سطح AA برابر ۴٫۵ به ۱ است.</p>
         </details>
       </section>
-      <section id="primitives"><h2>{layers[2][1]}</h2>
+      <section id="primitives"><h2>{layers[3][1]}</h2>
         <ShowcaseFrame id="control-hierarchy" title="سلسله‌مراتب کنترل‌ها" states={{default:<div className={styles.controls}>
           <Button size="medium">اقدام اصلی</Button><Button size="medium" appearance="outlined">اقدام دوم</Button>
           <Button size="medium" appearance="text">اقدام کم‌تأکید</Button><Button size="medium" disabled>غیرفعال</Button><CheckboxField label="انتخاب"/></div>}}/>
@@ -197,11 +303,11 @@ export default function Gallery() {
         <ShowcaseFrame id="semantic-status" title="معنای وضعیت‌ها" states={{default:<div className={styles.controls}>{tones.map(tone=>
           <StatusBadge key={tone} tone={tone}>{colors[tone]}</StatusBadge>)}</div>}}/>
       </section>
-      <section id="patterns"><h2>{layers[3][1]}</h2>
+      <section id="patterns"><h2>{layers[4][1]}</h2>
         <Dropdown trigger={<Button appearance="outlined">رفتن به یک الگو <span aria-hidden>▾</span></Button>}>{patterns.map(({id,title})=><DropdownOption key={id} onClick={()=>jump(id+"-title")}>{title}</DropdownOption>)}</Dropdown>
         {patterns.map(item=><ShowcaseFrame key={item.id} {...item} pageTheme={theme} allowThemePreview={identity.themeMode === "dual"} recommendedTheme={(identity.itemThemes as Record<string,"light"|"dark">)[item.id] ?? item.theme} viewport={(identity.viewports as Record<string,"desktop"|"mobile">)[item.id] ?? item.viewport}/>)}
       </section>
-      <section id="guidelines"><h2>{layers[4][1]}</h2>
+      <section id="guidelines"><h2>{layers[5][1]}</h2>
         {[...guidance, ...(identity.usageGuidelines as {title:string; do:string; avoid:string}[])
           .filter(rule => {
             const text = `${rule.title} ${rule.do} ${rule.avoid}`;

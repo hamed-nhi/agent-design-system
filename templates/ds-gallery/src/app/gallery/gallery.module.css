@@ -76,3 +76,22 @@
 @media(max-width:639px){.card .mobilePreview[data-ds-state-content][data-theme] {padding:0;border:0;border-radius:0;box-shadow:none}}
 .specimen p {margin-block-start:var(--ds-spacing-2);text-align:start}
 .specimen bdi,.specimen [dir="ltr"] {display:inline-block;unicode-bidi:isolate}
+.scopeLead {margin-block:0 var(--ds-spacing-6);color:var(--ds-color-text-on-surface-secondary)}
+.standardGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--ds-spacing-5)}
+.standardItem {min-width:0;display:grid;align-content:start;gap:var(--ds-spacing-3);padding:var(--ds-spacing-6);border:1px solid var(--ds-color-outline-2);border-radius:var(--ds-radius-2);background:var(--ds-color-background-surface-1);color:var(--ds-color-text-on-surface)}
+.standardItem p {margin:0;color:var(--ds-color-text-on-surface-secondary)}
+.standardHead {display:flex;align-items:start;justify-content:space-between;gap:var(--ds-spacing-3);flex-wrap:wrap}
+.coverageBanner {padding:var(--ds-spacing-6);border-inline-start:4px solid var(--ds-color-background-primary);border-radius:var(--ds-radius-2);background:var(--ds-color-primary-100);color:var(--ds-color-text-on-surface);margin-block-end:var(--ds-spacing-6)}
+.coverageBanner h3 {margin:0 0 var(--ds-spacing-2)}
+.coverageBanner p {margin:0;color:var(--ds-color-text-on-surface-secondary)}
+.coverageList {display:grid;gap:var(--ds-spacing-5)}
+.coverageRow {min-width:0;display:grid;gap:var(--ds-spacing-4);padding:var(--ds-spacing-6);border-inline-start:4px solid var(--ds-color-success-700);border-radius:var(--ds-radius-2);background:var(--ds-color-success-100);color:var(--ds-color-text-on-surface)}
+@media(min-width:900px){.coverageRow {grid-template-columns:minmax(10rem,1fr) minmax(0,2.2fr) minmax(11rem,1fr);align-items:start}}
+.coverageRow ul {margin:0;padding-inline-start:var(--ds-spacing-7);display:grid;gap:var(--ds-spacing-2);min-width:0}
+.coverageTitle {min-width:0}
+.coverageWhy {min-width:0;padding:var(--ds-spacing-5);border:1px solid var(--ds-color-outline-2);border-radius:var(--ds-radius-2);background:var(--ds-color-background-main);color:var(--ds-color-text-on-surface-secondary)}
+.coverageWhy strong {display:block;margin-block-end:var(--ds-spacing-2);color:var(--ds-color-text-on-surface)}
+.coverageWhy p {margin:0}
+.outOfScope {margin-block-start:var(--ds-spacing-6);padding:var(--ds-spacing-6);border-inline-start:4px solid var(--ds-color-outline-2);border-radius:var(--ds-radius-2);background:var(--ds-color-background-surface-2);color:var(--ds-color-text-on-surface)}
+.outOfScope strong {display:block;margin-block-end:var(--ds-spacing-2)}
+.outOfScope p {margin:0;color:var(--ds-color-text-on-surface-secondary)}
