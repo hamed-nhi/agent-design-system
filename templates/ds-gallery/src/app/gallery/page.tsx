@@ -173,34 +173,42 @@ export default function Gallery() {
           <time dateTime={identity.revision.approvedAt} data-approval-status={identity.revision.status}>{new Intl.DateTimeFormat("fa-IR", {dateStyle:"medium",timeZone:"Asia/Tehran"}).format(new Date(identity.revision.approvedAt))}</time>
         </div>
       </header>
-      <section id="scope"><h2>{layers[0][1]}</h2>
-        <div className={styles.card}>
-          <h3>یک دیزاین‌سیستم استاندارد نرم‌افزاری شامل چیست؟</h3>
-          <p className={styles.scopeLead}>برای شفافیت و ارزیابی بی‌طرفانه، ۷ لایهٔ استاندارد یک دیزاین‌سیستم نرم‌افزاری و سطح پوشش واقعی این ایجنت در کنار هم آمده‌اند:</p>
-          <div className={styles.standardGrid}>
-            {standardLayers.map(({title,status,tone,summary})=><div className={styles.standardItem} key={title}>
-              <div className={styles.standardHead}><strong>{title}</strong><StatusBadge tone={tone}>{status}</StatusBadge></div>
-              <p>{summary}</p>
-            </div>)}
+      <section id="scope">
+        <details className={`${styles.card} ${styles.scopeDisclosure}`}>
+          <summary className={styles.scopeSummary}>
+            <span>{layers[0][1]}</span>
+            <StatusBadge tone="info">۷ لایهٔ استاندارد · پوشش ما و مرز دامنه</StatusBadge>
+          </summary>
+          <div className={styles.scopeBody}>
+            <div>
+              <h3>یک دیزاین‌سیستم استاندارد نرم‌افزاری شامل چیست؟</h3>
+              <p className={styles.scopeLead}>برای شفافیت و ارزیابی بی‌طرفانه، ۷ لایهٔ استاندارد یک دیزاین‌سیستم نرم‌افزاری و سطح پوشش واقعی این ایجنت در کنار هم آمده‌اند:</p>
+              <div className={styles.standardGrid}>
+                {standardLayers.map(({title,status,tone,summary})=><div className={styles.standardItem} key={title}>
+                  <div className={styles.standardHead}><strong>{title}</strong><StatusBadge tone={tone}>{status}</StatusBadge></div>
+                  <p>{summary}</p>
+                </div>)}
+              </div>
+            </div>
+            <div>
+              <div className={styles.coverageBanner}>
+                <h3>موارد پوشش‌داده‌شده در این ایجنت</h3>
+                <p>کارت‌های برجستهٔ زیر دقیقاً نشان می‌دهند در این خروجی چه قابلیت‌هایی به‌صورت عملی تولید و اعتبارسنجی می‌شوند و دلیل وجود هر بخش چیست:</p>
+              </div>
+              <div className={styles.coverageList}>
+                {agentCoverage.map(({title,items,why})=><div className={styles.coverageRow} key={title}>
+                  <div className={styles.coverageTitle}><strong>{title}</strong></div>
+                  <ul>{items.map(point=><li key={point}>{point}</li>)}</ul>
+                  <div className={styles.coverageWhy}><strong>چرا این بخش؟</strong><p>{why}</p></div>
+                </div>)}
+              </div>
+              <div className={styles.outOfScope}>
+                <strong>موارد خارج از دامنهٔ این ایجنت (مراحل بعد)</strong>
+                <p>همگام‌سازی فایل‌های Figma و ابزارهای گرافیکی، طراحی لوگو و تصویرسازی، توکن‌های حرکت/انیمیشن و صوت، پیاده‌سازی مسیر Build New خارج از کاتالوگ نصر، طراحی صفحات نهایی محصول، اتصال API/IAM واقعی، آزمون صفحه‌خوان واقعی و پایش پذیرش (Adoption Analytics).</p>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className={styles.card}>
-          <div className={styles.coverageBanner}>
-            <h3>موارد پوشش‌داده‌شده در این ایجنت</h3>
-            <p>کارت‌های برجستهٔ زیر دقیقاً نشان می‌دهند در این خروجی چه قابلیت‌هایی به‌صورت عملی تولید و اعتبارسنجی می‌شوند و دلیل وجود هر بخش چیست:</p>
-          </div>
-          <div className={styles.coverageList}>
-            {agentCoverage.map(({title,items,why})=><div className={styles.coverageRow} key={title}>
-              <div className={styles.coverageTitle}><strong>{title}</strong></div>
-              <ul>{items.map(point=><li key={point}>{point}</li>)}</ul>
-              <div className={styles.coverageWhy}><strong>چرا این بخش؟</strong><p>{why}</p></div>
-            </div>)}
-          </div>
-          <div className={styles.outOfScope}>
-            <strong>موارد خارج از دامنهٔ این ایجنت (مراحل بعد)</strong>
-            <p>همگام‌سازی فایل‌های Figma و ابزارهای گرافیکی، طراحی لوگو و تصویرسازی، توکن‌های حرکت/انیمیشن و صوت، پیاده‌سازی مسیر Build New خارج از کاتالوگ نصر، طراحی صفحات نهایی محصول، اتصال API/IAM واقعی، آزمون صفحه‌خوان واقعی و پایش پذیرش (Adoption Analytics).</p>
-          </div>
-        </div>
+        </details>
       </section>
       <section id="principles"><h2>{layers[1][1]}</h2>
         <div className={styles.card}>

@@ -76,6 +76,11 @@
 @media(max-width:639px){.card .mobilePreview[data-ds-state-content][data-theme] {padding:0;border:0;border-radius:0;box-shadow:none}}
 .specimen p {margin-block-start:var(--ds-spacing-2);text-align:start}
 .specimen bdi,.specimen [dir="ltr"] {display:inline-block;unicode-bidi:isolate}
+.scopeDisclosure {border-inline-start:4px solid var(--ds-color-background-primary)}
+.scopeSummary {cursor:pointer;font-weight:700;display:list-item;width:auto}
+.scopeSummary > span {margin-inline-end:var(--ds-spacing-4)}
+.scopeBody {display:grid;gap:var(--ds-spacing-7);margin-block-start:var(--ds-spacing-6)}
+.scopeBody h3 {margin-block:0 var(--ds-spacing-2)}
 .scopeLead {margin-block:0 var(--ds-spacing-6);color:var(--ds-color-text-on-surface-secondary)}
 .standardGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--ds-spacing-5)}
 .standardItem {min-width:0;display:grid;align-content:start;gap:var(--ds-spacing-3);padding:var(--ds-spacing-6);border:1px solid var(--ds-color-outline-2);border-radius:var(--ds-radius-2);background:var(--ds-color-background-surface-1);color:var(--ds-color-text-on-surface)}
